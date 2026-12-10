@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CREATOR STUDIO PRO V3.1 — Audio=Video Sync • Wave Cut • 108 FX</title>
+  <title>CREATOR STUDIO PRO — 100% Offline MP4 • 108 FX • GitHub Ready</title>
   <style>
     :root{--bg:#05080f;--card:#0b111e;--card2:#111a2e;--line:#1e293b;--text:#f8fafc;--muted:#94a3b8;--blue:#3b82f6;--green:#10b981;--gold:#fbbf24;--pink:#d946ef;--red:#ef4444}
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
     button,input,select,textarea{font:inherit;color:inherit}
     button{cursor:pointer;border:0;background:transparent}
     button:disabled{opacity:.4;cursor:not-allowed}
@@ -67,11 +67,11 @@
     <div class="hdr-in">
       <div class="logo">▶</div>
       <div>
-        <div style="font-weight:900;font-size:15px">CREATOR STUDIO PRO V3.1 — Audio = Video Sync • Wave Cut • 108 FX</div>
-        <div id="statusLine" style="font-size:12px;color:#fcd34d;font-weight:600">Video inaishia pale sauti inapoishia — hakuna ukimya wa ziada mwishoni!</div>
+        <div style="font-weight:900;font-size:15px">CREATOR STUDIO PRO — 100% Offline MP4 • 108 FX • GitHub Ready</div>
+        <div id="statusLine" style="font-size:12px;color:#fcd34d;font-weight:600">Inafanya kazi bila internet kabisa • Mwisho wa Voice = Mwisho wa Video</div>
       </div>
       <div class="row" style="margin-left:auto">
-        <span id="engineBadge" class="chip">Inakagua...</span>
+        <span id="engineBadge" class="chip" style="border-color:rgba(16,185,129,.5);color:#6ee7b7">● 100% Offline Ready</span>
         <button id="btnReset" class="btn btn-sm">↺ Anza Upya</button>
       </div>
     </div>
@@ -79,7 +79,7 @@
 
   <main class="wrap">
     <div class="grid">
-      <!-- KUSHOTO: PREVIEW + WIMBI + KUKATA SEHEMU TUPU -->
+      <!-- KUSHOTO: PREVIEW + WIMBI + MATOKEO -->
       <div style="display:flex;flex-direction:column;gap:14px">
         <section class="card">
           <div class="row" style="justify-content:space-between;margin-bottom:10px">
@@ -100,11 +100,10 @@
           </div>
 
           <div class="row" style="margin-top:8px;justify-content:space-between">
-            <span style="font-size:11px;color:var(--muted)">💡 Buruta PNG/Text juu ya video kuyasogeza popote.</span>
+            <span style="font-size:11px;color:var(--muted)">💡 Buruta PNG/Text juu ya video kuiweka popote.</span>
             <button id="btnSnapCenter" class="btn btn-sm hidden">Rudisha Katikati</button>
           </div>
 
-          <!-- WIMBI LENYE KUCHAGUA & KUFUTA SEHEMU TUPU -->
           <div style="margin-top:10px">
             <div class="row" style="justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px">
               <span>Wimbi la Sauti (Buruta kuchagua sehemu ya kufuta • Bonyeza kuruka)</span>
@@ -112,18 +111,18 @@
             </div>
             <canvas id="waveCanvas" style="width:100%;height:86px;background:#05080f;border:1px solid var(--line);border-radius:10px;display:block;cursor:crosshair;touch-action:none"></canvas>
             <div class="row" style="margin-top:7px">
-              <button id="btnWaveDel" class="btn btn-red btn-sm" disabled>✂ Futa Sehemu Iliyochaguliwa</button>
-              <button id="btnWaveKeep" class="btn btn-sm" disabled>✂ Bakiza Hii Tu (Trim)</button>
+              <button id="btnWaveDel" class="btn btn-red btn-sm" disabled>✂ Futa Sehemu</button>
+              <button id="btnWaveKeep" class="btn btn-sm" disabled>✂ Bakiza Hii Tu</button>
               <button id="btnWavePlaySel" class="btn btn-sm" disabled>▶ Cheza Kipande</button>
-              <button id="btnWaveClear" class="btn btn-sm" disabled>✕ Futa Uteuzi</button>
-              <button id="btnStripAllSil" class="btn btn-gold btn-sm" disabled style="margin-left:auto">⚡ Ondoa Ukimya Wote Sasa</button>
+              <button id="btnWaveClear" class="btn btn-sm" disabled>✕ Ondoa Chaguo</button>
+              <button id="btnStripAllSil" class="btn btn-gold btn-sm" disabled style="margin-left:auto">⚡ Ondoa Ukimya Wote</button>
             </div>
           </div>
         </section>
 
         <section id="resultCard" class="card hidden" style="border-color:var(--green);background:rgba(16,185,129,.07)">
           <div class="row" style="justify-content:space-between">
-            <strong style="color:#6ee7b7;font-size:15px">✓ Video Yako Ya HD Iko Tayari!</strong>
+            <strong style="color:#6ee7b7;font-size:15px">✓ Video Yako Safi Iko Tayari!</strong>
             <span id="resMeta" class="chip" style="border-color:var(--green);color:#6ee7b7"></span>
           </div>
           <video id="resVideo" controls playsinline style="width:100%;max-height:360px;background:#000;border-radius:12px;margin-top:10px"></video>
@@ -160,7 +159,7 @@
               <label><span class="lbl">Ukali wa Ukimya: <span id="lblGate">Kati</span></span><input id="rngGate" type="range" min="1" max="5" value="3"></label>
               <label><span class="lbl">Ujazo wa Voice: <span id="lblFull">80%</span></span><input id="rngFull" type="range" min="20" max="100" value="80"></label>
             </div>
-            <div id="cleanReport" style="font-size:11px;color:#6ee7b7;margin-top:4px">Bila muziki → ukimya wote unakatwa. Kukiwa na muziki → nafasi zinabaki ila mwisho unakatwa!</div>
+            <div id="cleanReport" style="font-size:11px;color:#6ee7b7;margin-top:4px">Bila muziki → ukimya wote unakatwa. Kukiwa na muziki → nafasi zinabaki!</div>
           </div>
 
           <div class="sub" style="border-color:rgba(16,185,129,.4)">
@@ -234,7 +233,7 @@
               <button id="btnGrabCover" class="btn btn-gold btn-sm">📷 Pakua Cover JPG</button>
             </div>
             <label class="row" style="font-size:11.5px;margin-top:6px;color:#fcd34d">
-              <input id="chkCoverBefore" type="checkbox"> Sauti isubiri Cover iishe (Usipochagua: sauti inaanza 0.0s bila ukimya!)
+              <input id="chkCoverBefore" type="checkbox"> Sauti isubiri Cover iishe (Usipochagua: sauti inaanza 0.0s!)
             </label>
             <div class="g2" style="margin-top:8px">
               <button id="btnUpCoverImg" class="btn btn-sm">🖼 Chagua Picha ya Cover</button>
@@ -290,13 +289,13 @@
 
         <section class="card" style="border-color:rgba(16,185,129,.6)">
           <div class="row" style="justify-content:space-between">
-            <span class="badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">3 • ZALISHA VIDEO HD</span>
+            <span class="badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">3 • ZALISHA VIDEO OFFLINE MP4</span>
             <span id="estSize" class="chip">Ukubwa: ~3.5 MB</span>
           </div>
           <div class="g3" style="margin-top:8px">
             <label><span class="lbl">Ubora</span><select id="selQual" class="inp"><option value="720p" selected>720p HD</option><option value="1080p">1080p Full HD</option></select></label>
             <label><span class="lbl">FPS</span><select id="selFps" class="inp"><option value="24">24 fps</option><option value="30" selected>30 fps</option></select></label>
-            <label><span class="lbl">Injini</span><select id="selSpeed" class="inp"><option value="turbo" selected>Turbo MP4</option><option value="compat">Standard Sync</option></select></label>
+            <label><span class="lbl">Injini</span><select id="selSpeed" class="inp"><option value="turbo" selected>Offline MP4 Turbo</option><option value="compat">Synced Fallback</option></select></label>
           </div>
           <button id="btnExport" class="btn btn-grad" style="width:100%;margin-top:10px">🚀 ZALISHA VIDEO SASA</button>
           <div id="expBox" class="sub hidden" style="border-color:var(--green)">
@@ -305,17 +304,118 @@
               <button id="btnCancelExp" class="btn btn-red btn-sm">Ghairi</button>
             </div>
             <div class="prog"><div id="expBar"></div></div>
-            <div id="expLog" style="font-size:10.5px;color:var(--muted);margin-top:6px;max-height:70px;overflow-y:auto"></div>
+            <div id="expLog" style="font-size:10.5px;color:var(--muted);margin-top:6px;max-height:75px;overflow-y:auto"></div>
           </div>
         </section>
       </div>
     </div>
   </main>
 
-  <script type="module">
+  <script>
   (() => {
     "use strict";
 
+    // ==================== 0. PURE-JS OFFLINE MP4 MUXER (ZERO INTERNET NEEDED!) ====================
+    const MP4 = (() => {
+      const cat = (...arrs) => {
+        const tot = arrs.reduce((s, a) => s + a.byteLength, 0), out = new Uint8Array(tot);
+        let o = 0; for (const a of arrs) { const u = a instanceof Uint8Array ? a : new Uint8Array(a.buffer || a, a.byteOffset || 0, a.byteLength); out.set(u, o); o += u.byteLength; }
+        return out;
+      };
+      const u16 = n => { const b = new Uint8Array(2); new DataView(b.buffer).setUint16(0, n); return b; };
+      const u32 = n => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n >>> 0); return b; };
+      const str = s => new Uint8Array([...s].map(c => c.charCodeAt(0)));
+      const box = (t, ...p) => { const body = cat(...p); return cat(u32(8 + body.length), str(t), body); };
+      const fbox = (t, v, fl, ...p) => box(t, new Uint8Array([v, (fl>>16)&255, (fl>>8)&255, fl&255]), ...p);
+      const MAT = cat(u32(0x10000),u32(0),u32(0),u32(0),u32(0x10000),u32(0),u32(0),u32(0),u32(0x40000000));
+
+      function buildStts(samples, defDur) {
+        const rle = [];
+        for (const s of samples) {
+          const d = Math.max(1, s.dur || defDur);
+          if (rle.length && rle[rle.length - 1][1] === d) rle[rle.length - 1][0]++;
+          else rle.push([1, d]);
+        }
+        return fbox("stts", 0, 0, u32(rle.length), ...rle.flatMap(([c, d]) => [u32(c), u32(d)]));
+      }
+
+      function buildEsds(asc, br) {
+        const cfg = asc && asc.length ? asc : new Uint8Array([0x11, 0x88]);
+        const dsi = cat(new Uint8Array([0x05, cfg.length]), cfg);
+        const dcd = cat(new Uint8Array([0x04, 13 + dsi.length, 0x40, 0x15, 0, 0, 0]), u32(br), u32(br), dsi);
+        const esd = cat(new Uint8Array([0x03, 23 + cfg.length, 0, 1, 0]), dcd, new Uint8Array([0x06, 1, 2]));
+        return fbox("esds", 0, 0, esd);
+      }
+
+      function buildMoov(vSamples, aSamples, w, h, fps, vDesc, aDesc, vScale, aScale, durMs, mdatDataStart) {
+        const mvhd = fbox("mvhd", 0, 0, u32(0), u32(0), u32(1000), u32(durMs), u32(0x10000), u16(0x100), new Uint8Array(10), MAT, new Uint8Array(24), u32(aSamples.length ? 3 : 2));
+        const dref = fbox("dref", 0, 0, u32(1), fbox("url ", 0, 1));
+        const dinf = box("dinf", dref);
+
+        // Video Track
+        const vDurUnits = vSamples.reduce((s, x) => s + x.dur, 0);
+        const avc1 = box("avc1", new Uint8Array(6), u16(1), new Uint8Array(16), u16(w), u16(h), u32(0x480000), u32(0x480000), u32(0), u16(1), new Uint8Array(32), u16(24), u16(0xffff), box("avcC", vDesc));
+        const vStsd = fbox("stsd", 0, 0, u32(1), avc1);
+        const vKeys = []; vSamples.forEach((s, i) => { if (s.key) vKeys.push(i + 1); });
+        const vStss = fbox("stss", 0, 0, u32(vKeys.length), ...vKeys.map(u32));
+        const vStsc = fbox("stsc", 0, 0, u32(1), u32(1), u32(1), u32(1));
+        const vStsz = fbox("stsz", 0, 0, u32(0), u32(vSamples.length), ...vSamples.map(s => u32(s.data.length)));
+        const vStco = fbox("stco", 0, 0, u32(vSamples.length), ...vSamples.map(s => u32(mdatDataStart + s.relOff)));
+        const vStbl = box("stbl", vStsd, buildStts(vSamples, Math.round(vScale / fps)), vStss, vStsc, vStsz, vStco);
+        const vMinf = box("minf", fbox("vmhd", 0, 1, new Uint8Array(8)), dinf, vStbl);
+        const vMdia = box("mdia", fbox("mdhd", 0, 0, u32(0), u32(0), u32(vScale), u32(vDurUnits), u16(0x55c4), u16(0)), fbox("hdlr", 0, 0, u32(0), str("vide"), new Uint8Array(12), str("VideoHandler\0")), vMinf);
+        const vTkhd = fbox("tkhd", 0, 3, u32(0), u32(0), u32(1), u32(0), u32(durMs), new Uint8Array(8), u16(0), u16(0), u16(0), u16(0), MAT, u32(w << 16), u32(h << 16));
+        const vTrak = box("trak", vTkhd, vMdia);
+
+        const traks = [vTrak];
+        if (aSamples.length) {
+          const aDurUnits = aSamples.reduce((s, x) => s + x.dur, 0);
+          const mp4a = box("mp4a", new Uint8Array(6), u16(1), new Uint8Array(8), u16(1), u16(16), u16(0), u16(0), u32(aScale << 16), buildEsds(aDesc, 128000));
+          const aStsd = fbox("stsd", 0, 0, u32(1), mp4a);
+          const aStsc = fbox("stsc", 0, 0, u32(1), u32(1), u32(1), u32(1));
+          const aStsz = fbox("stsz", 0, 0, u32(0), u32(aSamples.length), ...aSamples.map(s => u32(s.data.length)));
+          const aStco = fbox("stco", 0, 0, u32(aSamples.length), ...aSamples.map(s => u32(mdatDataStart + s.relOff)));
+          const aStbl = box("stbl", aStsd, buildStts(aSamples, 1024), aStsc, aStsz, aStco);
+          const aMinf = box("minf", fbox("smhd", 0, 0, new Uint8Array(4)), dinf, aStbl);
+          const aMdia = box("mdia", fbox("mdhd", 0, 0, u32(0), u32(0), u32(aScale), u32(aDurUnits), u16(0x55c4), u16(0)), fbox("hdlr", 0, 0, u32(0), str("soun"), new Uint8Array(12), str("SoundHandler\0")), aMinf);
+          const aTkhd = fbox("tkhd", 0, 3, u32(0), u32(0), u32(2), u32(0), u32(durMs), new Uint8Array(8), u16(0), u16(0), u16(0x100), u16(0), MAT, u32(0), u32(0));
+          traks.push(box("trak", aTkhd, aMdia));
+        }
+        return box("moov", mvhd, ...traks);
+      }
+
+      return function createMuxer(w, h, fps) {
+        const vSamples = [], aSamples = [], chunks = [];
+        let mdatOff = 0, vDesc = null, aDesc = null;
+        const vScale = 90000, aScale = 48000, vStep = Math.round(vScale / fps);
+        return {
+          addVideo(chunk, meta) {
+            if (!vDesc && meta?.decoderConfig?.description) vDesc = new Uint8Array(meta.decoderConfig.description);
+            const data = new Uint8Array(chunk.byteLength); chunk.copyTo(data);
+            vSamples.push({ data, relOff: mdatOff, key: chunk.type === "key", dur: vStep });
+            chunks.push(data); mdatOff += data.length;
+          },
+          addAudio(chunk, meta) {
+            if (!aDesc && meta?.decoderConfig?.description) aDesc = new Uint8Array(meta.decoderConfig.description);
+            const data = new Uint8Array(chunk.byteLength); chunk.copyTo(data);
+            aSamples.push({ data, relOff: mdatOff, dur: 1024 });
+            chunks.push(data); mdatOff += data.length;
+          },
+          finalize(exactDurSec) {
+            if (!vDesc) throw new Error("Hakuna avcC config");
+            const ftyp = box("ftyp", str("isom"), u32(0x200), str("isom"), str("iso2"), str("avc1"), str("mp41"));
+            const durMs = Math.max(100, Math.round(exactDurSec * 1000));
+            const dummyMoov = buildMoov(vSamples, aSamples, w, h, fps, vDesc, aDesc, vScale, aScale, durMs, 0);
+            const mdatDataStart = ftyp.length + dummyMoov.length + 8;
+            const realMoov = buildMoov(vSamples, aSamples, w, h, fps, vDesc, aDesc, vScale, aScale, durMs, mdatDataStart);
+            const mdatHead = cat(u32(8 + mdatOff), str("mdat"));
+            return new Blob([ftyp, realMoov, mdatHead, ...chunks], { type: "video/mp4" });
+          }
+        };
+      };
+    })();
+
+    // ==================== 1. CONSTANTS & STATE ====================
     const CAM_MOTIONS = [
       "Dolly Zoom In","Dolly Zoom Out","Ken Burns Kushoto","Ken Burns Kulia","Ken Burns Juu","Ken Burns Chini",
       "Pan Kushoto","Pan Kulia","Pan Juu","Pan Chini","2.5D Moving Float","2.5D Breathing + Tilt",
@@ -358,7 +458,7 @@
 
     const $ = id => document.getElementById(id);
     const imgCache = new Map(), pngCache = new Map();
-    let expImgCache = new Map(), audioCtx = null, liveSources = [], muxerMod = null;
+    let expImgCache = new Map(), audioCtx = null, liveSources = [];
 
     const getCtx = () => audioCtx || (audioCtx = new (window.AudioContext || window.webkitAudioContext)());
     const uid = () => Math.random().toString(36).slice(2, 9);
@@ -371,12 +471,7 @@
 
     const getCoverDur = () => (S.coverOn && (S.images.length || S.coverCustomUrl)) ? S.coverDur : 0;
     const getVoiceOffset = () => (S.coverBeforeVoice ? getCoverDur() : 0);
-
-    // EXACT SYNC: When voice exists, Video Duration === VoiceOffset + VoiceDuration! ZERO trailing empty space!
-    const getTotalDur = () => {
-      if (S.voiceBuf) return Math.max(0.5, getVoiceOffset() + S.voiceBuf.duration);
-      return S.images.length ? Math.max(6, S.images.length * 3) : 15;
-    };
+    const getTotalDur = () => S.voiceBuf ? Math.max(0.5, getVoiceOffset() + S.voiceBuf.duration) : (S.images.length ? Math.max(6, S.images.length * 3) : 15);
 
     function getDims() {
       const ls = S.quality === "1080p" ? 1920 : 1280, ss = S.quality === "1080p" ? 1080 : 720;
@@ -388,7 +483,7 @@
       $("chipMeta").textContent = `${S.images.length} Picha • ${fmtT(dur)}`;
       $("estSize").textContent = `Ukubwa: ~${((dur * (br + 128000)) / 8 / 1048576).toFixed(1)} MB`;
       $("voiceStats").textContent = S.voiceBuf ? `${S.voiceBuf.duration.toFixed(1)}s • Safi` : "Hakuna sauti bado";
-      $("chipSync").textContent = S.voiceBuf ? "✓ Audio = Video (0.0s Ukimya Mwishoni)" : "✓ Tayari";
+      $("chipSync").textContent = S.voiceBuf ? "✓ Mwisho wa Voice = Mwisho wa Video" : "✓ Tayari";
       $("btnWaveDel").disabled = !S.selRange || !S.voiceBuf;
       $("btnWaveKeep").disabled = !S.selRange || !S.voiceBuf;
       $("btnWavePlaySel").disabled = !S.selRange || !S.voiceBuf;
@@ -396,12 +491,11 @@
       $("btnStripAllSil").disabled = !S.voiceBuf;
     }
 
-    // ==================== 1. SMART SILENCE + AUTO TRIM EDGES + MANUAL WAVE CUT ====================
+    // ==================== 2. SMART SILENCE + VOICE STUDIO ====================
     async function processVoice(rawBuf, forceStripAll = false) {
       if (!rawBuf) return null;
       const sr = rawBuf.sampleRate, raw = rawBuf.getChannelData(0);
       const stripMiddle = forceStripAll || (S.autoClean && !(S.musicBuf && S.keepSpaceWithMusic));
-
       const step = Math.max(1, Math.floor(sr * 0.02)), nWin = Math.ceil(raw.length / step);
       const rms = new Float32Array(nWin);
       for (let i = 0; i < nWin; i++) {
@@ -413,31 +507,21 @@
       const floor = sorted[Math.floor(sorted.length * 0.12)] || 0.004;
       const thresh = Math.min((sorted[sorted.length - 1] || 0.05) * 0.35, Math.max(0.008, floor * [1.5, 2.1, 2.7, 3.5, 4.5][S.gateLvl - 1]));
 
-      // ALWAYS find real first & last spoken sample so dead silence at start/end NEVER stays!
       let firstActive = 0, lastActive = nWin - 1;
       while (firstActive < nWin && rms[firstActive] <= thresh) firstActive++;
       while (lastActive > firstActive && rms[lastActive] <= thresh) lastActive--;
       if (firstActive >= nWin) { firstActive = 0; lastActive = nWin - 1; }
-      firstActive = Math.max(0, firstActive - 3);
-      lastActive = Math.min(nWin - 1, lastActive + 5);
+      firstActive = Math.max(0, firstActive - 3); lastActive = Math.min(nWin - 1, lastActive + 5);
 
       let working;
       if (stripMiddle) {
         const keep = rms.map(v => v > thresh), merged = Array.from(keep);
         let i = 0;
-        while (i < nWin) {
-          if (merged[i]) { i++; continue; }
-          let j = i; while (j < nWin && !merged[j]) j++;
-          if (j - i < 14) for (let k = i; k < j; k++) merged[k] = true;
-          i = j;
-        }
+        while (i < nWin) { if (merged[i]) { i++; continue; } let j = i; while (j < nWin && !merged[j]) j++; if (j - i < 14) for (let k = i; k < j; k++) merged[k] = true; i = j; }
         const padded = Array.from(merged);
         for (let f = 0; f < nWin; f++) if (merged[f]) for (let k = Math.max(0, f - 4); k <= Math.min(nWin - 1, f + 6); k++) padded[k] = true;
         const chunks = []; let st = -1;
-        for (let f = 0; f <= nWin; f++) {
-          if (f < nWin && padded[f]) { if (st === -1) st = f; }
-          else if (st !== -1) { chunks.push([st * step, Math.min(raw.length, f * step)]); st = -1; }
-        }
+        for (let f = 0; f <= nWin; f++) { if (f < nWin && padded[f]) { if (st === -1) st = f; } else if (st !== -1) { chunks.push([st * step, Math.min(raw.length, f * step)]); st = -1; } }
         if (!chunks.length) working = new Float32Array(raw);
         else {
           const xf = Math.floor(sr * 0.035), out = [];
@@ -450,15 +534,9 @@
           working = new Float32Array(out);
         }
       } else {
-        // Trim dead start & trailing empty tail, keep middle gaps for music space!
-        const s0 = firstActive * step, e0 = Math.min(raw.length, (lastActive + 1) * step);
-        working = new Float32Array(raw.subarray(s0, e0));
+        working = new Float32Array(raw.subarray(firstActive * step, Math.min(raw.length, (lastActive + 1) * step)));
         let env = 0;
-        for (let i = 0; i < working.length; i++) {
-          const a = Math.abs(working[i]);
-          env = a > env ? env * 0.9 + a * 0.1 : env * 0.999 + a * 0.001;
-          if (env < thresh * 0.8) working[i] *= Math.max(0.08, env / (thresh * 0.8));
-        }
+        for (let i = 0; i < working.length; i++) { const a = Math.abs(working[i]); env = a > env ? env * 0.9 + a * 0.1 : env * 0.999 + a * 0.001; if (env < thresh * 0.8) working[i] *= Math.max(0.08, env / (thresh * 0.8)); }
       }
 
       const targetSr = 48000, len48 = Math.max(1, Math.ceil((working.length / sr) * targetSr));
@@ -481,9 +559,7 @@
       for (let k = 0; k < ch.length; k++) ch[k] = Math.max(-0.89, Math.min(0.89, Math.tanh(ch[k] * norm * 1.08) / Math.tanh(1.08)));
 
       const saved = Math.max(0, rawBuf.duration - res.duration);
-      $("cleanReport").textContent = stripMiddle
-        ? `✓ Ukimya ${saved.toFixed(1)}s umekatwa (${rawBuf.duration.toFixed(1)}s → ${res.duration.toFixed(1)}s) + Sauti Imejazwa.`
-        : `🎵 Kuna muziki: Mwanzo/mwisho umekatwa (${res.duration.toFixed(1)}s), mapumziko ya kati yameachwa.`;
+      $("cleanReport").textContent = stripMiddle ? `✓ Ukimya ${saved.toFixed(1)}s umekatwa (${rawBuf.duration.toFixed(1)}s → ${res.duration.toFixed(1)}s) + Sauti Imejazwa.` : `🎵 Kuna muziki: Mwanzo/mwisho umekatwa (${res.duration.toFixed(1)}s), mapumziko ya kati yameachwa.`;
       return res;
     }
 
@@ -503,39 +579,32 @@
 
     function deleteWaveSelection() {
       if (!S.voiceBuf || !S.selRange) return;
-      const vOff = getVoiceOffset();
-      const sSec = Math.max(0, S.selRange.start - vOff), eSec = Math.min(S.voiceBuf.duration, S.selRange.end - vOff);
-      if (eSec - sSec < 0.05) { setStatus("Chagua kipande kikubwa kidogo."); return; }
+      const vOff = getVoiceOffset(), sSec = Math.max(0, S.selRange.start - vOff), eSec = Math.min(S.voiceBuf.duration, S.selRange.end - vOff);
+      if (eSec - sSec < 0.05) return;
       pushVoiceUndo();
-      const sr = S.voiceBuf.sampleRate, pcm = S.voiceBuf.getChannelData(0);
-      const sIdx = Math.floor(sSec * sr), eIdx = Math.floor(eSec * sr);
+      const sr = S.voiceBuf.sampleRate, pcm = S.voiceBuf.getChannelData(0), sIdx = Math.floor(sSec * sr), eIdx = Math.floor(eSec * sr);
       const out = new Float32Array(pcm.length - (eIdx - sIdx));
-      out.set(pcm.subarray(0, sIdx), 0);
-      out.set(pcm.subarray(eIdx), sIdx);
-      // 15ms micro-fade around splice to avoid clicks
+      out.set(pcm.subarray(0, sIdx), 0); out.set(pcm.subarray(eIdx), sIdx);
       const mf = Math.min(Math.floor(sr * 0.015), sIdx, out.length - sIdx);
       for (let k = 0; k < mf; k++) { out[sIdx - mf + k] *= 1 - (k / mf) * 0.5; out[sIdx + k] *= 0.5 + (k / mf) * 0.5; }
       const nb = getCtx().createBuffer(1, Math.max(1, out.length), sr); nb.copyToChannel(out, 0);
       S.voiceBuf = nb; S.selRange = null; S.waveCache = null; S.currentTime = Math.min(S.currentTime, getTotalDur());
       updateMeta(); drawWave(); drawStage(S.currentTime);
-      setStatus(`✓ Kipande (${(eSec - sSec).toFixed(1)}s) kimefutwa! Muda mpya: ${nb.duration.toFixed(1)}s`);
+      setStatus(`✓ Sehemu (${(eSec - sSec).toFixed(1)}s) imefutwa! Video sasa: ${getTotalDur().toFixed(1)}s`);
     }
 
     function keepOnlyWaveSelection() {
       if (!S.voiceBuf || !S.selRange) return;
-      const vOff = getVoiceOffset();
-      const sSec = Math.max(0, S.selRange.start - vOff), eSec = Math.min(S.voiceBuf.duration, S.selRange.end - vOff);
-      if (eSec - sSec < 0.2) { setStatus("Kipande kifupi sana."); return; }
+      const vOff = getVoiceOffset(), sSec = Math.max(0, S.selRange.start - vOff), eSec = Math.min(S.voiceBuf.duration, S.selRange.end - vOff);
+      if (eSec - sSec < 0.2) return;
       pushVoiceUndo();
-      const sr = S.voiceBuf.sampleRate, pcm = S.voiceBuf.getChannelData(0);
-      const slice = new Float32Array(pcm.subarray(Math.floor(sSec * sr), Math.floor(eSec * sr)));
+      const sr = S.voiceBuf.sampleRate, slice = new Float32Array(S.voiceBuf.getChannelData(0).subarray(Math.floor(sSec * sr), Math.floor(eSec * sr)));
       const nb = getCtx().createBuffer(1, slice.length, sr); nb.copyToChannel(slice, 0);
       S.voiceBuf = nb; S.selRange = null; S.waveCache = null; S.currentTime = 0;
       updateMeta(); drawWave(); drawStage(0);
-      setStatus(`✓ Imebakiza kipande ulichochagua (${nb.duration.toFixed(1)}s).`);
     }
 
-    // ==================== 2. SIDECHAIN DUCKING & AUDIO MIX ====================
+    // ==================== 3. DUCKING & AUDIO MIX ====================
     function buildProDuckEnvelope(voiceBuf, totalDur) {
       const stepSec = 0.05, steps = Math.ceil(totalDur / stepSec), env = new Float32Array(steps);
       if (!voiceBuf || !S.duckOn) { env.fill(1); return env; }
@@ -551,8 +620,7 @@
       for (let i = 0; i < steps; i++) {
         const vi = i - vOffSteps; let near = false;
         for (let k = vi - 7; k <= vi + 3; k++) if (k >= 0 && k < vSteps && speaking[k]) { near = true; break; }
-        const target = near ? Math.min(1, floorRatio) : 1;
-        cur += (target - cur) * (near ? 0.42 : 0.10);
+        cur += ((near ? Math.min(1, floorRatio) : 1) - cur) * (near ? 0.42 : 0.10);
         env[i] = cur;
       }
       return env;
@@ -572,7 +640,7 @@
         mg.gain.setValueAtTime(S.musicVol * (env[st] ?? 1), t0);
         for (let k = st + 1; k < env.length; k++) mg.gain.linearRampToValueAtTime(S.musicVol * env[k], t0 + (k - st) * 0.05);
         const rem = Math.max(0, dur - offset);
-        if (rem > 1.2) { mg.gain.setValueAtTime(S.musicVol * (env[env.length - 1] ?? 1), t0 + rem - 1.2); mg.gain.linearRampToValueAtTime(0.0001, t0 + rem); }
+        if (rem > 1.0) { mg.gain.setValueAtTime(S.musicVol * (env[env.length - 1] ?? 1), t0 + rem - 1.0); mg.gain.linearRampToValueAtTime(0.0001, t0 + rem); }
         ms.connect(scoop); scoop.connect(mg); mg.connect(dest);
         ms.start(t0, S.musicBuf.duration ? offset % S.musicBuf.duration : 0);
         try { ms.stop(t0 + rem); } catch {}
@@ -588,7 +656,7 @@
       return await off.startRendering();
     }
 
-    // ==================== 3. PHOTOS & PRE-BAKE CACHE ====================
+    // ==================== 4. PHOTOS & PRE-BAKE ====================
     function analyzePhoto(img) {
       try {
         const w = 48, h = 48, c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -641,7 +709,7 @@
       if (S.coverCustomUrl && imgCache.has("__cover__")) expImgCache.set("__cover__", imgCache.get("__cover__"));
     }
 
-    // ==================== 4. RENDERER ====================
+    // ==================== 5. CANVAS RENDERER ====================
     function drawSinglePhoto(ctx, item, p, t, w, h, alphaOverride, isExport) {
       const img = (isExport ? expImgCache.get(item.id) : null) || imgCache.get(item.id); if (!img) return;
       const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if (!iw || !ih) return;
@@ -720,8 +788,7 @@
       else if (tr === "Cross-Zoom In" || tr === "Zoom Blur Cut") { ctx.translate(w/2,h/2); ctx.scale(.85+.15*e,.85+.15*e); ctx.translate(-w/2,-h/2); drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport); }
       else if (tr === "Cross-Zoom Out") { ctx.translate(w/2,h/2); ctx.scale(1.25-.25*e,1.25-.25*e); ctx.translate(-w/2,-h/2); drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport); }
       else if (tr.includes("Whip") || tr.includes("Push") || tr.includes("Roll")) {
-        const dx = tr.includes("Kushoto") ? w*(1-e) : tr.includes("Kulia") ? -w*(1-e) : 0;
-        const dy = tr.includes("Juu") || tr.includes("Roll") ? h*(1-e) : tr.includes("Chini") ? -h*(1-e) : 0;
+        const dx = tr.includes("Kushoto") ? w*(1-e) : tr.includes("Kulia") ? -w*(1-e) : 0, dy = tr.includes("Juu") || tr.includes("Roll") ? h*(1-e) : tr.includes("Chini") ? -h*(1-e) : 0;
         ctx.translate(dx, dy); drawSinglePhoto(ctx, curItem, curProg, t, w, h, 1, isExport);
       } else if (tr === "Circle Iris") { ctx.beginPath(); ctx.arc(w/2,h/2,Math.max(w,h)*.8*e,0,Math.PI*2); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
       else if (tr === "Diamond Iris") { const r=Math.max(w,h)*.9*e; ctx.beginPath(); ctx.moveTo(w/2,h/2-r); ctx.lineTo(w/2+r,h/2); ctx.lineTo(w/2,h/2+r); ctx.lineTo(w/2-r,h/2); ctx.closePath(); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
@@ -746,7 +813,7 @@
         ctx.fillStyle = "#e2e8f0"; ctx.textAlign = "center"; ctx.font = `800 ${Math.round(w * 0.048)}px sans-serif`;
         ctx.fillText("Weka Picha 5–6 au Cover", w / 2, h / 2 - 12);
         ctx.fillStyle = "#94a3b8"; ctx.font = `400 ${Math.round(w * 0.028)}px sans-serif`;
-        ctx.fillText("Video = Muda wa Sauti Halisi", w / 2, h / 2 + 24);
+        ctx.fillText("100% Offline • Mwisho wa Voice = Mwisho wa Video", w / 2, h / 2 + 24);
         ctx.restore(); return;
       }
 
@@ -760,7 +827,6 @@
         ctx.fillStyle = `rgba(0,0,0,${S.coverDim / 100})`; ctx.fillRect(0, 0, w, h);
         const g = ctx.createLinearGradient(0, h * 0.35, 0, h * 0.85); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.75)");
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-
         const p = easeOutBack(Math.min(1, t / 0.45));
         ctx.save(); ctx.translate(w / 2, h * 0.50); ctx.scale(p, p); ctx.textAlign = "center"; ctx.textBaseline = "middle";
         if (S.coverSub.trim()) {
@@ -777,7 +843,7 @@
         }
         ctx.restore();
       } else if (S.images.length) {
-        const bodyDur = Math.max(0.5, totalDur - covD), bt = t - covD, clipDur = bodyDur / S.images.length;
+        const bodyDur = Math.max(0.4, totalDur - covD), bt = t - covD, clipDur = bodyDur / S.images.length;
         const idx = Math.min(S.images.length - 1, Math.floor(bt / clipDur));
         const localT = bt - idx * clipDur, prog = clamp01(localT / clipDur), trDur = Math.min(0.45, clipDur * 0.28);
         if (idx > 0 && localT < trDur) drawWithTransition(ctx, S.images[idx - 1], S.images[idx], localT / trDur, prog, t, w, h, isExport);
@@ -798,7 +864,7 @@
       }
       if (S.deAi && !inCover) {
         ctx.save();
-        for (let g = 0; g < 35; g++) { ctx.fillStyle = `rgba(255,255,255,${0.015 + hash(g + t * 20) * 0.025})`; ctx.fillRect(hash(g * 3 + Math.floor(t * 14)) * w, hash(g * 7 + Math.floor(t * 14)) * h, 1.5, 1.5); }
+        for (let g = 0; g < 30; g++) { ctx.fillStyle = `rgba(255,255,255,${0.015 + hash(g + t * 20) * 0.025})`; ctx.fillRect(hash(g * 3 + Math.floor(t * 14)) * w, hash(g * 7 + Math.floor(t * 14)) * h, 1.5, 1.5); }
         ctx.restore();
       }
 
@@ -886,10 +952,79 @@
       ctx.fillStyle = "#fbbf24"; ctx.fillRect((S.currentTime / dur) * W - 1.5, 0, 3, H);
     }
 
-    // ==================== 5. ANTI-FREEZE EXPORT ENGINE ====================
-    async function loadMuxer() {
-      if (!muxerMod) muxerMod = Promise.race([import("https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/+esm"), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4500))]).catch(() => { muxerMod = null; return null; });
-      return muxerMod;
+    // ==================== 6. 100% OFFLINE ANTI-FREEZE EXPORT ENGINE ====================
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
+
+    async function runWebCodecsMP4(expC, expCtx, baked, dur, w, h, fps, br, hwMode, setP, logE) {
+      let codec = null;
+      for (const c of ["avc1.42002a", "avc1.42001f", "avc1.4d002a", "avc1.42E01E"]) {
+        try {
+          const sup = await VideoEncoder.isConfigSupported({ codec:c, width:w, height:h, bitrate:br, framerate:fps, hardwareAcceleration:hwMode, avc:{ format:"avc" } });
+          if (sup.supported) { codec = c; break; }
+        } catch {}
+      }
+      if (!codec) throw new Error("H.264 haipo kwa mode hii");
+
+      let aacOk = false;
+      if (baked && typeof AudioEncoder !== "undefined") {
+        try { aacOk = (await AudioEncoder.isConfigSupported({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 })).supported; } catch {}
+      }
+
+      const muxer = MP4(w, h, fps);
+      let encErr = null;
+      const vEnc = new VideoEncoder({ output:(ch,mt) => muxer.addVideo(ch,mt), error:e => { encErr = e || new Error("VideoEncoder error"); } });
+      vEnc.configure({ codec, width:w, height:h, bitrate:br, framerate:fps, hardwareAcceleration:hwMode, avc:{ format:"avc" } });
+
+      let aEnc = null;
+      if (aacOk && baked) {
+        aEnc = new AudioEncoder({ output:(ch,mt) => muxer.addAudio(ch,mt), error:e => { encErr = e || new Error("AudioEncoder error"); } });
+        aEnc.configure({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 });
+      }
+
+      const totFrames = Math.max(1, Math.round(dur * fps));
+      for (let i = 0; i < totFrames; i++) {
+        if (S.cancelExp) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Imeghairiwa."); }
+        if (encErr) { try { vEnc.close(); aEnc?.close(); } catch {} throw encErr; }
+
+        let waited = 0;
+        while (vEnc.encodeQueueSize > 2 && !encErr && !S.cancelExp) {
+          await sleep(10); waited += 10;
+          if (waited > 3000) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Encoder imekwama katikati"); }
+        }
+        if (encErr) { try { vEnc.close(); aEnc?.close(); } catch {} throw encErr; }
+
+        const t = Math.min(dur - 0.001, i / fps);
+        renderFrame(expCtx, t, w, h, true);
+        const vf = new VideoFrame(expC, { timestamp:Math.round((i / fps) * 1e6), duration:Math.round(1e6 / fps) });
+        vEnc.encode(vf, { keyFrame: i % (fps * 2) === 0 });
+        vf.close();
+
+        if (i % 4 === 0) {
+          setP(12 + Math.round(((i + 1) / totFrames) * 78), `3/4 Frame ${i + 1}/${totFrames}...`);
+          await sleep(0);
+        }
+      }
+
+      setP(92, "4/4 Inafunga sauti & MP4...");
+      if (aEnc && baked) {
+        const pcm = baked.getChannelData(0);
+        const targetSamples = Math.ceil(dur * 48000);
+        const totalPad = Math.ceil(targetSamples / 1024) * 1024;
+        for (let off = 0; off < totalPad; off += 1024) {
+          const frame = new Float32Array(1024);
+          const avail = Math.max(0, Math.min(1024, pcm.length - off));
+          if (avail > 0) frame.set(pcm.subarray(off, off + avail), 0);
+          const ad = new AudioData({ format:"f32-planar", sampleRate:48000, numberOfFrames:1024, numberOfChannels:1, timestamp:Math.round((off / 48000) * 1e6), data:frame });
+          aEnc.encode(ad); ad.close();
+        }
+        await withTimeout(aEnc.flush(), 6000, "Audio flush timeout");
+        aEnc.close();
+      }
+
+      await withTimeout(vEnc.flush(), 8000, "Video flush timeout");
+      vEnc.close();
+      return muxer.finalize(dur);
     }
 
     async function exportVideo() {
@@ -903,57 +1038,30 @@
       let wakeLock = null; try { wakeLock = await navigator.wakeLock?.request?.("screen"); } catch {}
       try {
         const dur = getTotalDur(), d = getDims(), w = d.w - (d.w % 2), h = d.h - (d.h % 2), fps = S.fps, br = S.quality === "1080p" ? 3200000 : 1800000;
-        setP(3, "1/4 Inapika picha..."); logE("1. Pre-bake cache ya picha..."); prepareExportCache(w, h);
+        setP(3, "1/4 Inapika picha..."); logE("1. Pre-bake cache ya picha (bila internet)..."); prepareExportCache(w, h);
         setP(8, "2/4 Inachakata sauti (48kHz)..."); logE("2. Baking sauti + sidechain ducking..."); const baked = await bakeAudio48k(dur);
         if (S.cancelExp) throw new Error("Imeghairiwa.");
 
         const expC = document.createElement("canvas"); expC.width = w; expC.height = h;
         const expCtx = expC.getContext("2d", { alpha:false, desynchronized:true });
-        let h264 = null;
-        if (S.speed === "turbo" && typeof VideoEncoder !== "undefined" && typeof AudioEncoder !== "undefined") {
-          for (const c of ["avc1.4d002a","avc1.42002a","avc1.42001f"]) try { if ((await VideoEncoder.isConfigSupported({ codec:c, width:w, height:h, bitrate:br, framerate:fps })).supported) { h264 = c; break; } } catch {}
+
+        let outBlob = null, ext = "mp4";
+        if (S.speed === "turbo" && typeof VideoEncoder !== "undefined") {
+          for (const hw of ["no-preference", "prefer-software"]) {
+            try {
+              logE(`3. Offline MP4 Encoder (${hw})...`);
+              outBlob = await runWebCodecsMP4(expC, expCtx, baked, dur, w, h, fps, br, hw, setP, logE);
+              logE("✓ MP4 imetengenezwa 100% Offline!");
+              break;
+            } catch (err) {
+              if (S.cancelExp) throw err;
+              logE(`⚠ ${hw} imeshindwa (${err.message}), inajaribu njia nyingine...`);
+            }
+          }
         }
-        const muxer = h264 ? await loadMuxer() : null;
-        let outBlob = null, ext = "mp4", usedFallback = false;
 
-        if (muxer && h264) {
-          try {
-            logE(`3. WebCodecs Turbo (${h264})...`);
-            const { Muxer, ArrayBufferTarget } = muxer;
-            let aacOk = false; if (baked) try { aacOk = (await AudioEncoder.isConfigSupported({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 })).supported; } catch {}
-            const m = new Muxer({ target:new ArrayBufferTarget(), video:{ codec:"avc", width:w, height:h }, audio:aacOk ? { codec:"aac", numberOfChannels:1, sampleRate:48000 } : undefined, fastStart:"in-memory" });
-            let encError = null;
-            const vEnc = new VideoEncoder({ output:(ch,mt) => m.addVideoChunk(ch,mt), error:e => { encError = e; } });
-            vEnc.configure({ codec:h264, width:w, height:h, bitrate:br, framerate:fps });
-            let aEnc = null;
-            if (aacOk && baked) { aEnc = new AudioEncoder({ output:(ch,mt) => m.addAudioChunk(ch,mt), error:e => { encError = e; } }); aEnc.configure({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 }); }
-            const tot = Math.max(1, Math.round(dur * fps));
-            for (let i = 0; i < tot; i++) {
-              if (S.cancelExp) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Imeghairiwa."); }
-              let waitMs = 0; while (vEnc.encodeQueueSize > 3 && !encError && !S.cancelExp && waitMs < 4000) { await new Promise(r => setTimeout(r, 8)); waitMs += 8; }
-              if (encError) throw encError;
-              const t = i / fps; renderFrame(expCtx, t, w, h, true);
-              const vf = new VideoFrame(expC, { timestamp:Math.round(t*1e6), duration:Math.round(1e6/fps) });
-              vEnc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
-              if (i % 4 === 0) { setP(12 + Math.round(((i+1)/tot)*78), `3/4 Frame ${i+1}/${tot}...`); await new Promise(r => setTimeout(r, 0)); }
-            }
-            setP(93, "4/4 Inamaliza MP4...");
-            if (aEnc && baked) {
-              const pcm = baked.getChannelData(0);
-              for (let off = 0; off < pcm.length; off += 1024) {
-                const sl = pcm.subarray(off, Math.min(pcm.length, off + 1024));
-                const ad = new AudioData({ format:"f32-planar", sampleRate:48000, numberOfFrames:sl.length, numberOfChannels:1, timestamp:Math.round((off/48000)*1e6), data:sl });
-                aEnc.encode(ad); ad.close();
-              }
-              await aEnc.flush(); aEnc.close();
-            }
-            await vEnc.flush(); vEnc.close(); m.finalize();
-            outBlob = new Blob([m.target.buffer], { type:"video/mp4" }); logE("✓ MP4 imekamilika!");
-          } catch (wcErr) { if (S.cancelExp) throw wcErr; logE("⚠ Fallback MediaRecorder..."); usedFallback = true; }
-        } else usedFallback = true;
-
-        if (usedFallback) {
-          logE("3. Synced MediaRecorder...");
+        if (!outBlob) {
+          logE("3. Synced MediaRecorder Fallback...");
           const stream = expC.captureStream(fps); let pCtx = null, aSrc = null;
           if (baked) { pCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate:48000 }); await pCtx.resume(); const dest = pCtx.createMediaStreamDestination(); aSrc = pCtx.createBufferSource(); aSrc.buffer = baked; aSrc.connect(dest); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }
           let mime = "video/webm"; for (const c of ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"]) if (MediaRecorder.isTypeSupported(c)) { mime = c; break; }
@@ -966,23 +1074,23 @@
             if (S.cancelExp) { try { rec.stop(); aSrc?.stop(); await pCtx?.close(); } catch {} throw new Error("Imeghairiwa."); }
             const el = (performance.now() - w0) / 1000; if (el >= dur) break;
             renderFrame(expCtx, el, w, h, true); setP(12 + Math.round((el/dur)*80), `3/4 Inarekodi (${el.toFixed(1)}s/${dur.toFixed(1)}s)...`);
-            await new Promise(r => setTimeout(r, 1000 / fps));
+            await sleep(1000 / fps);
           }
           try { if (rec.state !== "inactive") rec.stop(); aSrc?.stop(); await pCtx?.close(); } catch {}
           outBlob = await done; ext = mime.includes("webm") ? "webm" : "mp4";
         }
 
         const url = URL.createObjectURL(outBlob), mb = (outBlob.size / 1048576).toFixed(2);
-        const fname = `creator_v31_${S.platform.replace(":","x")}_${Date.now()}.${ext}`;
+        const fname = `creator_offline_${S.platform.replace(":","x")}_${Date.now()}.${ext}`;
         $("resVideo").src = url; $("resDownload").href = url; $("resDownload").download = fname; $("resOpen").href = url;
-        $("resMeta").textContent = `${w}×${h} • ${mb} MB • ${fmtT(dur)}`;
+        $("resMeta").textContent = `${w}×${h} • ${mb} MB • ${fmtT(dur)} (${ext.toUpperCase()})`;
         $("resultCard").classList.remove("hidden"); $("expBox").classList.add("hidden");
-        setStatus(`✓ Video Tayari (${mb} MB • ${fmtT(dur)})!`);
+        setStatus(`✓ Video Tayari (${mb} MB • ${fmtT(dur)}) — Mwisho wa Voice = Mwisho wa Video!`);
       } catch (e) { setStatus(e.message || "Export imeshindwa."); $("expBox").classList.add("hidden"); }
       finally { expImgCache.clear(); S.exporting = false; try { await wakeLock?.release(); } catch {} }
     }
 
-    // ==================== 6. PLAYBACK & UI ====================
+    // ==================== 7. PLAYBACK & UI ====================
     function stopPlayback() { for (const s of liveSources) try { s.stop(); } catch {} liveSources = []; S.playing = false; cancelAnimationFrame(S.rafId); $("btnPlay").textContent = "▶ Cheza"; }
     function playFrom(offset, endAt) {
       const ctx = getCtx(); ctx.resume(); stopPlayback();
@@ -1043,7 +1151,7 @@
 
     function init() {
       const wc = typeof VideoEncoder !== "undefined" && typeof AudioEncoder !== "undefined";
-      $("engineBadge").textContent = wc ? "✓ Turbo MP4 (Anti-Freeze)" : "✓ Synced Engine";
+      $("engineBadge").textContent = wc ? "● 100% Offline MP4 Turbo" : "● 100% Offline Synced";
       CAM_MOTIONS.forEach((m, i) => { const o = document.createElement("option"); o.value = m; o.textContent = `${i+1}. ${m}`; $("selPicMotion").appendChild(o); });
       TRANSITIONS.forEach((t, i) => { const o = document.createElement("option"); o.value = t; o.textContent = `${i+1}. ${t}`; $("selPicTrans").appendChild(o); });
       TEXT_ANIMS.forEach((t, i) => { const o = document.createElement("option"); o.value = t; o.textContent = `${i+1}. ${t}`; $("selTxtAnim").appendChild(o); });
@@ -1065,7 +1173,6 @@
         };
       });
 
-      // Interactive Stage Drag (PNG & Text)
       const canvas = $("stageCanvas");
       canvas.onpointerdown = e => {
         const r = canvas.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
@@ -1080,28 +1187,16 @@
       };
       $("btnSnapCenter").onclick = () => { const ov = S.pngs.find(x => x.id === S.selectedPngId); if (ov) { ov.x = 0.5; ov.y = 0.5; drawStage(); } };
 
-      // Interactive Waveform Drag Selection + Seek + Cut!
       const wCanvas = $("waveCanvas");
       wCanvas.onpointerdown = e => {
         if (!S.voiceBuf) return;
         const r = wCanvas.getBoundingClientRect(), dur = getTotalDur();
         const tAt = cx => clamp01((cx - r.left) / r.width) * dur;
-        const t0 = tAt(e.clientX), x0 = e.clientX;
-        let moved = false;
-        const move = ev => {
-          if (Math.abs(ev.clientX - x0) > 6) moved = true;
-          if (!moved) return;
-          const t1 = tAt(ev.clientX);
-          S.selRange = { start: Math.min(t0, t1), end: Math.max(t0, t1) };
-          updateMeta(); drawWave();
-        };
+        const t0 = tAt(e.clientX), x0 = e.clientX; let moved = false;
+        const move = ev => { if (Math.abs(ev.clientX - x0) > 6) moved = true; if (!moved) return; const t1 = tAt(ev.clientX); S.selRange = { start:Math.min(t0, t1), end:Math.max(t0, t1) }; updateMeta(); drawWave(); };
         const up = ev => {
           window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
-          if (!moved) {
-            S.selRange = null; S.currentTime = tAt(ev.clientX);
-            updateMeta(); drawStage(S.currentTime); drawWave();
-            if (S.playing) playFrom(S.currentTime);
-          }
+          if (!moved) { S.selRange = null; S.currentTime = tAt(ev.clientX); updateMeta(); drawStage(S.currentTime); drawWave(); if (S.playing) playFrom(S.currentTime); }
         };
         window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
       };
@@ -1112,11 +1207,7 @@
       $("btnStripAllSil").onclick = () => { if (S.voiceBuf) { pushVoiceUndo(); processVoice(S.voiceBuf, true).then(b => { S.voiceBuf = b; S.selRange = null; S.waveCache = null; updateMeta(); drawWave(); drawStage(0); }); } };
 
       $("btnRecord").onclick = async () => {
-        if (S.recording) {
-          S.recording = false; cancelAnimationFrame(S.micRaf); $("micBar").style.width = "0%";
-          $("btnRecord").textContent = "🎙 Rekodi Sauti"; $("btnRecord").classList.remove("rec-pulse");
-          S.mediaRec?.stop(); return;
-        }
+        if (S.recording) { S.recording = false; cancelAnimationFrame(S.micRaf); $("micBar").style.width = "0%"; $("btnRecord").textContent = "🎙 Rekodi Sauti"; $("btnRecord").classList.remove("rec-pulse"); S.mediaRec?.stop(); return; }
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
           S.recChunks = []; const ctx = getCtx(); await ctx.resume();
@@ -1125,32 +1216,16 @@
           const meter = () => { if (!S.recording) return; an.getByteFrequencyData(dArr); $("micBar").style.width = `${Math.min(100, Math.round(dArr.reduce((a,b)=>a+b,0)/dArr.length/128*100))}%`; S.micRaf = requestAnimationFrame(meter); };
           const mr = new MediaRecorder(stream);
           mr.ondataavailable = e => { if (e.data.size) S.recChunks.push(e.data); };
-          mr.onstop = async () => {
-            stream.getTracks().forEach(t => t.stop());
-            S.rawVoiceBuf = await ctx.decodeAudioData(await new Blob(S.recChunks, { type:mr.mimeType || "audio/webm" }).arrayBuffer());
-            S.voiceUndo = []; $("btnUndoVoice").disabled = false; $("micTxt").textContent = "Mic: Tayari";
-            await refreshVoiceProcessing();
-          };
-          S.mediaRec = mr; S.recording = true; mr.start();
-          $("btnRecord").textContent = "■ Stop Rekodi"; $("btnRecord").classList.add("rec-pulse"); $("micTxt").textContent = "Inarekodi..."; meter();
+          mr.onstop = async () => { stream.getTracks().forEach(t => t.stop()); S.rawVoiceBuf = await ctx.decodeAudioData(await new Blob(S.recChunks, { type:mr.mimeType || "audio/webm" }).arrayBuffer()); S.voiceUndo = []; $("btnUndoVoice").disabled = false; $("micTxt").textContent = "Mic: Tayari"; await refreshVoiceProcessing(); };
+          S.mediaRec = mr; S.recording = true; mr.start(); $("btnRecord").textContent = "■ Stop Rekodi"; $("btnRecord").classList.add("rec-pulse"); $("micTxt").textContent = "Inarekodi..."; meter();
         } catch { setStatus("Ruhusu maikrofoni kwanza."); }
       };
 
       $("btnUpAudio").onclick = () => $("inAudio").click();
-      $("inAudio").onchange = async e => {
-        const f = e.target.files?.[0]; if (!f) return; e.target.value = "";
-        try { const ctx = getCtx(); await ctx.resume(); S.rawVoiceBuf = await ctx.decodeAudioData(await f.arrayBuffer()); S.voiceUndo = []; $("btnUndoVoice").disabled = false; await refreshVoiceProcessing(); } catch { setStatus("Faili la sauti halijasomeka."); }
-      };
+      $("inAudio").onchange = async e => { const f = e.target.files?.[0]; if (!f) return; e.target.value = ""; try { const ctx = getCtx(); await ctx.resume(); S.rawVoiceBuf = await ctx.decodeAudioData(await f.arrayBuffer()); S.voiceUndo = []; $("btnUndoVoice").disabled = false; await refreshVoiceProcessing(); } catch { setStatus("Faili la sauti halijasomeka."); } };
       $("btnUndoVoice").onclick = () => {
-        if (S.voiceUndo.length && S.voiceBuf) {
-          const prev = S.voiceUndo.pop();
-          const nb = getCtx().createBuffer(1, prev.length, S.voiceBuf.sampleRate); nb.copyToChannel(prev, 0);
-          S.voiceBuf = nb; S.waveCache = null; updateMeta(); drawWave(); drawStage(0);
-          setStatus("Imetendua ukataji wa mwisho.");
-        } else if (S.rawVoiceBuf) {
-          S.voiceBuf = S.rawVoiceBuf; S.waveCache = null; updateMeta(); drawWave(); drawStage(0);
-          $("cleanReport").textContent = "Umerudi kwenye sauti ghafi.";
-        }
+        if (S.voiceUndo.length && S.voiceBuf) { const prev = S.voiceUndo.pop(); const nb = getCtx().createBuffer(1, prev.length, S.voiceBuf.sampleRate); nb.copyToChannel(prev, 0); S.voiceBuf = nb; S.waveCache = null; updateMeta(); drawWave(); drawStage(0); }
+        else if (S.rawVoiceBuf) { S.voiceBuf = S.rawVoiceBuf; S.waveCache = null; updateMeta(); drawWave(); drawStage(0); }
       };
       $("chkAutoClean").onchange = e => { S.autoClean = e.target.checked; refreshVoiceProcessing(); };
       $("chkKeepSpaceWithMusic").onchange = e => { S.keepSpaceWithMusic = e.target.checked; refreshVoiceProcessing(); };
@@ -1158,37 +1233,19 @@
       $("rngFull").oninput = e => { S.fullness = Number(e.target.value); $("lblFull").textContent = S.fullness + "%"; };
 
       $("btnUpMusic").onclick = () => $("inMusic").click();
-      $("inMusic").onchange = async e => {
-        const f = e.target.files?.[0]; if (!f) return; e.target.value = "";
-        try {
-          const ctx = getCtx(); await ctx.resume(); S.musicBuf = await ctx.decodeAudioData(await f.arrayBuffer());
-          $("musicBox").classList.remove("hidden"); $("btnRemMusic").classList.remove("hidden");
-          await refreshVoiceProcessing();
-          setStatus("Muziki umewekwa — mapumziko ya kati yameachwa, mwisho umesawazishwa!");
-        } catch {}
-      };
-      $("btnRemMusic").onclick = async () => {
-        S.musicBuf = null; $("musicBox").classList.add("hidden"); $("btnRemMusic").classList.add("hidden");
-        await refreshVoiceProcessing();
-        setStatus("Muziki umeondolewa — ukimya wote umekatwa!");
-      };
+      $("inMusic").onchange = async e => { const f = e.target.files?.[0]; if (!f) return; e.target.value = ""; try { const ctx = getCtx(); await ctx.resume(); S.musicBuf = await ctx.decodeAudioData(await f.arrayBuffer()); $("musicBox").classList.remove("hidden"); $("btnRemMusic").classList.remove("hidden"); await refreshVoiceProcessing(); } catch {} };
+      $("btnRemMusic").onclick = async () => { S.musicBuf = null; $("musicBox").classList.add("hidden"); $("btnRemMusic").classList.add("hidden"); await refreshVoiceProcessing(); };
       $("chkDuck").onchange = e => { S.duckOn = e.target.checked; drawStage(); };
       $("rngMusVol").oninput = e => { S.musicVol = Number(e.target.value) / 100; $("lblMusVol").textContent = e.target.value + "%"; };
       $("rngDuckFloor").oninput = e => { S.duckFloor = Number(e.target.value) / 100; $("lblDuckFloor").textContent = e.target.value + "%"; };
 
       $("btnAddImages").onclick = () => $("inImages").click();
       $("inImages").onchange = e => {
-        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/")); e.target.value = "";
-        if (!files.length) return;
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/")); e.target.value = ""; if (!files.length) return;
         const st = S.images.length, tot = st + files.length;
         files.forEach((f, k) => {
           const id = uid(), url = URL.createObjectURL(f), img = new Image();
-          img.onload = () => {
-            imgCache.set(id, img);
-            S.images.push({ id, url, name:f.name, ...pickCuratedMotion(st + k, tot), ...analyzePhoto(img) });
-            if (!S.selectedImgId) S.selectedImgId = id;
-            renderThumbs(); drawStage(); drawWave();
-          };
+          img.onload = () => { imgCache.set(id, img); S.images.push({ id, url, name:f.name, ...pickCuratedMotion(st + k, tot), ...analyzePhoto(img) }); if (!S.selectedImgId) S.selectedImgId = id; renderThumbs(); drawStage(); drawWave(); };
           img.src = url;
         });
       };
@@ -1211,27 +1268,11 @@
       $("rngCovSz").oninput = e => { S.coverSize = Number(e.target.value); $("lblCovSz").textContent = S.coverSize; drawStage(0); };
       $("colCov").oninput = e => { S.coverColor = e.target.value; drawStage(0); };
       $("btnUpCoverImg").onclick = () => $("inCoverImg").click();
-      $("inCoverImg").onchange = e => {
-        const f = e.target.files?.[0]; if (!f) return; e.target.value = "";
-        const url = URL.createObjectURL(f), img = new Image();
-        img.onload = () => { imgCache.set("__cover__", img); S.coverCustomUrl = url; drawStage(0); };
-        img.src = url;
-      };
-      $("btnGrabCover").onclick = () => {
-        const c = document.createElement("canvas"), d = getDims(); c.width = d.w; c.height = d.h;
-        const wasOn = S.coverOn; S.coverOn = true; renderFrame(c.getContext("2d"), 0.5, d.w, d.h, false); S.coverOn = wasOn;
-        const a = document.createElement("a"); a.href = c.toDataURL("image/jpeg", 0.94); a.download = `cover_${Date.now()}.jpg`; a.click();
-      };
+      $("inCoverImg").onchange = e => { const f = e.target.files?.[0]; if (!f) return; e.target.value = ""; const url = URL.createObjectURL(f), img = new Image(); img.onload = () => { imgCache.set("__cover__", img); S.coverCustomUrl = url; drawStage(0); }; img.src = url; };
+      $("btnGrabCover").onclick = () => { const c = document.createElement("canvas"), d = getDims(); c.width = d.w; c.height = d.h; const wOn = S.coverOn; S.coverOn = true; renderFrame(c.getContext("2d"), 0.5, d.w, d.h, false); S.coverOn = wOn; const a = document.createElement("a"); a.href = c.toDataURL("image/jpeg", 0.94); a.download = `cover_${Date.now()}.jpg`; a.click(); };
 
       $("btnAddPng").onclick = () => $("inPng").click();
-      $("inPng").onchange = e => {
-        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/")); e.target.value = "";
-        files.forEach(f => {
-          const id = uid(), url = URL.createObjectURL(f), img = new Image();
-          img.onload = () => { pngCache.set(id, img); S.pngs.push({ id, url, name:f.name, x:0.8, y:0.2, opacity:85, brightness:100, scale:25, rot:0, anim:"None", when:"all" }); S.selectedPngId = id; renderPngGrid(); drawStage(); };
-          img.src = url;
-        });
-      };
+      $("inPng").onchange = e => { Array.from(e.target.files || []).filter(f => f.type.startsWith("image/")).forEach(f => { const id = uid(), url = URL.createObjectURL(f), img = new Image(); img.onload = () => { pngCache.set(id, img); S.pngs.push({ id, url, name:f.name, x:0.8, y:0.2, opacity:85, brightness:100, scale:25, rot:0, anim:"None", when:"all" }); S.selectedPngId = id; renderPngGrid(); drawStage(); }; img.src = url; }); e.target.value = ""; };
       $("rngPngOp").oninput = e => { const ov = S.pngs.find(x => x.id === S.selectedPngId); if (ov) { ov.opacity = Number(e.target.value); $("lblPngOp").textContent = ov.opacity + "%"; drawStage(); } };
       $("rngPngBri").oninput = e => { const ov = S.pngs.find(x => x.id === S.selectedPngId); if (ov) { ov.brightness = Number(e.target.value); $("lblPngBri").textContent = ov.brightness + "%"; drawStage(); } };
       $("rngPngSc").oninput = e => { const ov = S.pngs.find(x => x.id === S.selectedPngId); if (ov) { ov.scale = Number(e.target.value); $("lblPngSc").textContent = ov.scale + "%"; drawStage(); } };

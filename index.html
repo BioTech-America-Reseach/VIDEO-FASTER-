@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CREATOR STUDIO PRO — 100% Offline MP4 • 108 FX • GitHub Ready</title>
+  <title>CREATOR STUDIO PRO — 100% Offline MP4 • Background Queue • Studio Voice</title>
   <style>
     :root{--bg:#05080f;--card:#0b111e;--card2:#111a2e;--line:#1e293b;--text:#f8fafc;--muted:#94a3b8;--blue:#3b82f6;--green:#10b981;--gold:#fbbf24;--pink:#d946ef;--red:#ef4444}
     *{box-sizing:border-box}
@@ -44,7 +44,7 @@
     .ar-16-9{aspect-ratio:16/9}
     .ar-1-1{aspect-ratio:1/1;max-width:480px}
     .prog{height:8px;background:#1e293b;border-radius:999px;overflow:hidden;margin-top:5px}
-    .prog>div{height:100%;width:0%;background:linear-gradient(90deg,#10b981,#3b82f6);transition:width .1s}
+    .prog>div{height:100%;width:0%;background:linear-gradient(90deg,#10b981,#3b82f6);transition:width .12s}
     .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}
     .thumb{position:relative;border-radius:8px;overflow:hidden;border:2px solid transparent;aspect-ratio:1/1;background:#05080f;cursor:pointer}
     .thumb.active{border-color:var(--gold)}
@@ -54,6 +54,9 @@
     .tabs{display:flex;gap:4px;background:#05080f;padding:4px;border-radius:10px;margin-bottom:10px}
     .tab{flex:1;padding:7px 6px;border-radius:8px;font-size:11.5px;font-weight:800;color:var(--muted)}
     .tab.active{background:#2563eb;color:#fff}
+    .job-item{background:#060a13;border:1px solid #1e293b;border-radius:12px;padding:10px;margin-top:8px}
+    .job-item.done{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.06)}
+    .job-item.err{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.06)}
   </style>
 </head>
 <body>
@@ -67,10 +70,11 @@
     <div class="hdr-in">
       <div class="logo">▶</div>
       <div>
-        <div style="font-weight:900;font-size:15px">CREATOR STUDIO PRO — 100% Offline MP4 • 108 FX • GitHub Ready</div>
-        <div id="statusLine" style="font-size:12px;color:#fcd34d;font-weight:600">Inafanya kazi bila internet kabisa • Mwisho wa Voice = Mwisho wa Video</div>
+        <div style="font-weight:900;font-size:15px">CREATOR STUDIO PRO — Background MP4 • Studio Voice AI</div>
+        <div id="statusLine" style="font-size:12px;color:#fcd34d;font-weight:600">Inafanya kazi bila internet • Rekodi wakati video inatengenezwa nyuma!</div>
       </div>
       <div class="row" style="margin-left:auto">
+        <span id="bgJobBadge" class="chip hidden" style="border-color:rgba(251,191,36,.6);color:#fcd34d">⚙ Inatengeneza...</span>
         <span id="engineBadge" class="chip" style="border-color:rgba(16,185,129,.5);color:#6ee7b7">● 100% Offline Ready</span>
         <button id="btnReset" class="btn btn-sm">↺ Anza Upya</button>
       </div>
@@ -79,7 +83,7 @@
 
   <main class="wrap">
     <div class="grid">
-      <!-- KUSHOTO: PREVIEW + WIMBI + MATOKEO -->
+      <!-- KUSHOTO: PREVIEW + WIMBI + FOLENI YA VIDEO -->
       <div style="display:flex;flex-direction:column;gap:14px">
         <section class="card">
           <div class="row" style="justify-content:space-between;margin-bottom:10px">
@@ -120,16 +124,14 @@
           </div>
         </section>
 
-        <section id="resultCard" class="card hidden" style="border-color:var(--green);background:rgba(16,185,129,.07)">
+        <!-- FOLENI YA VIDEO ZINAZOENDELEA NYUMA (BACKGROUND EXPORT QUEUE) -->
+        <section id="jobsCard" class="card hidden" style="border-color:rgba(59,130,246,.6)">
           <div class="row" style="justify-content:space-between">
-            <strong style="color:#6ee7b7;font-size:15px">✓ Video Yako Safi Iko Tayari!</strong>
-            <span id="resMeta" class="chip" style="border-color:var(--green);color:#6ee7b7"></span>
+            <strong style="color:#93c5fd;font-size:14px">⚙ Kazi za Video Nyuma (Background Queue)</strong>
+            <button id="btnClearDoneJobs" class="btn btn-sm">🧹 Safisha Zilizokwisha</button>
           </div>
-          <video id="resVideo" controls playsinline style="width:100%;max-height:360px;background:#000;border-radius:12px;margin-top:10px"></video>
-          <div class="row" style="margin-top:10px">
-            <a id="resDownload" class="btn btn-green" style="flex:1" download>⬇ PAKUA VIDEO SASA</a>
-            <a id="resOpen" class="btn" target="_blank" rel="noopener">↗ Fungua Tab Mpya</a>
-          </div>
+          <div style="font-size:11px;color:#6ee7b7;margin-top:3px">Unaweza kuendelea kurekodi sauti, kubadili picha, au kuongeza video nyingine hapa chini bila kusubiri!</div>
+          <div id="jobsList"></div>
         </section>
       </div>
 
@@ -137,7 +139,7 @@
       <div style="display:flex;flex-direction:column;gap:12px">
         <section class="card" style="border-color:rgba(59,130,246,.5)">
           <div class="row" style="justify-content:space-between">
-            <span class="badge" style="background:rgba(59,130,246,.2);color:#93c5fd">1 • SAUTI + SMART SILENCE + DUCKING</span>
+            <span class="badge" style="background:rgba(59,130,246,.2);color:#93c5fd">1 • PRO STUDIO VOICE + DE-NOISE + DUCKING</span>
             <span id="micTxt" style="font-size:11px;color:var(--muted)">Mic: Tayari</span>
           </div>
           <div class="prog" style="height:5px;margin-top:6px"><div id="micBar" style="background:#ef4444"></div></div>
@@ -147,19 +149,36 @@
             <button id="btnUpAudio" class="btn">⬆ Pakia Audio</button>
           </div>
 
-          <div class="sub">
+          <div class="row" style="margin-top:7px;justify-content:space-between;font-size:11px">
+            <label class="row" style="color:#93c5fd"><input id="chkRawMic" type="checkbox" checked> Pro Mic Capture (Usipunguze ubora na simu/PC)</label>
+          </div>
+
+          <div class="sub" style="border-color:rgba(59,130,246,.35)">
             <div class="row" style="justify-content:space-between">
-              <label class="row" style="font-size:11.5px"><input id="chkAutoClean" type="checkbox" checked> Safisha & Jaza Voice Auto</label>
+              <label class="row" style="font-size:11.5px;font-weight:700"><input id="chkAutoClean" type="checkbox" checked> Studio Master Auto (Shiba + Safi)</label>
               <button id="btnUndoVoice" class="btn btn-sm" disabled>↩ Tendua / Sauti Ghafi</button>
             </div>
-            <label class="row" style="font-size:11.5px;margin-top:5px;color:#6ee7b7">
-              <input id="chkKeepSpaceWithMusic" type="checkbox" checked> Kuna Muziki = Acha Space katikati (Mwisho unakatwa!)
-            </label>
-            <div class="g2" style="margin-top:6px">
-              <label><span class="lbl">Ukali wa Ukimya: <span id="lblGate">Kati</span></span><input id="rngGate" type="range" min="1" max="5" value="3"></label>
-              <label><span class="lbl">Ujazo wa Voice: <span id="lblFull">80%</span></span><input id="rngFull" type="range" min="20" max="100" value="80"></label>
+
+            <div class="g2" style="margin-top:7px">
+              <label><span class="lbl">Mtindo wa Studio Voice</span>
+                <select id="selVoicePreset" class="inp">
+                  <option value="studio" selected>🎙 Studio Pro (Shiba + Safi Sana)</option>
+                  <option value="radio">📻 Radio Deep (Nzito + Laini)</option>
+                  <option value="viral">⚡ TikTok Crisp (Safi + Kali)</option>
+                  <option value="natural">🌿 Asili (Safisha Kelele Tu)</option>
+                </select>
+              </label>
+              <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding-bottom:3px">
+                <label class="row" style="font-size:11.5px;color:#fcd34d"><input id="chkDenoise" type="checkbox" checked> Ondoa Kelele za Mic/Feni</label>
+                <label class="row" style="font-size:11.5px;color:#6ee7b7"><input id="chkKeepSpaceWithMusic" type="checkbox" checked> Kuna Muziki = Acha Space</label>
+              </div>
             </div>
-            <div id="cleanReport" style="font-size:11px;color:#6ee7b7;margin-top:4px">Bila muziki → ukimya wote unakatwa. Kukiwa na muziki → nafasi zinabaki!</div>
+
+            <div class="g2" style="margin-top:7px">
+              <label><span class="lbl">Ukali wa Ukimya: <span id="lblGate">Kati</span></span><input id="rngGate" type="range" min="1" max="5" value="3"></label>
+              <label><span class="lbl">Ujazo wa Studio (Shiba): <span id="lblFull">85%</span></span><input id="rngFull" type="range" min="20" max="100" value="85"></label>
+            </div>
+            <div id="cleanReport" style="font-size:11px;color:#6ee7b7;margin-top:4px">Mic yoyote (simu/PC) itasafishwa kelele (Spectral De-Noise) + kupewa uzito wa studio (-14 LUFS).</div>
           </div>
 
           <div class="sub" style="border-color:rgba(16,185,129,.4)">
@@ -289,23 +308,18 @@
 
         <section class="card" style="border-color:rgba(16,185,129,.6)">
           <div class="row" style="justify-content:space-between">
-            <span class="badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">3 • ZALISHA VIDEO OFFLINE MP4</span>
+            <span class="badge" style="background:rgba(16,185,129,.2);color:#6ee7b7">3 • ZALISHA VIDEO NYUMA (NON-STOP STUDIO)</span>
             <span id="estSize" class="chip">Ukubwa: ~3.5 MB</span>
           </div>
           <div class="g3" style="margin-top:8px">
             <label><span class="lbl">Ubora</span><select id="selQual" class="inp"><option value="720p" selected>720p HD</option><option value="1080p">1080p Full HD</option></select></label>
             <label><span class="lbl">FPS</span><select id="selFps" class="inp"><option value="24">24 fps</option><option value="30" selected>30 fps</option></select></label>
-            <label><span class="lbl">Injini</span><select id="selSpeed" class="inp"><option value="turbo" selected>Offline MP4 Turbo</option><option value="compat">Synced Fallback</option></select></label>
+            <label><span class="lbl">Injini</span><select id="selSpeed" class="inp"><option value="turbo" selected>Background Worker MP4</option><option value="compat">Synced Fallback</option></select></label>
           </div>
-          <button id="btnExport" class="btn btn-grad" style="width:100%;margin-top:10px">🚀 ZALISHA VIDEO SASA</button>
-          <div id="expBox" class="sub hidden" style="border-color:var(--green)">
-            <div class="row" style="justify-content:space-between;font-size:12px">
-              <strong id="expStep" style="color:#6ee7b7">Inatayarisha...</strong>
-              <button id="btnCancelExp" class="btn btn-red btn-sm">Ghairi</button>
-            </div>
-            <div class="prog"><div id="expBar"></div></div>
-            <div id="expLog" style="font-size:10.5px;color:var(--muted);margin-top:6px;max-height:75px;overflow-y:auto"></div>
-          </div>
+          <label class="row" style="margin-top:8px;font-size:11.5px;color:#6ee7b7">
+            <input id="chkAutoDl" type="checkbox" checked> Pakua video moja kwa moja ikimaliza (huku ukiendelea na kazi zingine)
+          </label>
+          <button id="btnExport" class="btn btn-grad" style="width:100%;margin-top:9px">🚀 ZALISHA VIDEO NYUMA SASA</button>
         </section>
       </div>
     </div>
@@ -315,8 +329,8 @@
   (() => {
     "use strict";
 
-    // ==================== 0. PURE-JS OFFLINE MP4 MUXER (ZERO INTERNET NEEDED!) ====================
-    const MP4 = (() => {
+    // ==================== 0. PURE MP4 MUXER FACTORY (WORKER & MAIN THREAD) ====================
+    function createMP4Factory() {
       const cat = (...arrs) => {
         const tot = arrs.reduce((s, a) => s + a.byteLength, 0), out = new Uint8Array(tot);
         let o = 0; for (const a of arrs) { const u = a instanceof Uint8Array ? a : new Uint8Array(a.buffer || a, a.byteOffset || 0, a.byteLength); out.set(u, o); o += u.byteLength; }
@@ -352,7 +366,6 @@
         const dref = fbox("dref", 0, 0, u32(1), fbox("url ", 0, 1));
         const dinf = box("dinf", dref);
 
-        // Video Track
         const vDurUnits = vSamples.reduce((s, x) => s + x.dur, 0);
         const avc1 = box("avc1", new Uint8Array(6), u16(1), new Uint8Array(16), u16(w), u16(h), u32(0x480000), u32(0x480000), u32(0), u16(1), new Uint8Array(32), u16(24), u16(0xffff), box("avcC", vDesc));
         const vStsd = fbox("stsd", 0, 0, u32(1), avc1);
@@ -365,9 +378,8 @@
         const vMinf = box("minf", fbox("vmhd", 0, 1, new Uint8Array(8)), dinf, vStbl);
         const vMdia = box("mdia", fbox("mdhd", 0, 0, u32(0), u32(0), u32(vScale), u32(vDurUnits), u16(0x55c4), u16(0)), fbox("hdlr", 0, 0, u32(0), str("vide"), new Uint8Array(12), str("VideoHandler\0")), vMinf);
         const vTkhd = fbox("tkhd", 0, 3, u32(0), u32(0), u32(1), u32(0), u32(durMs), new Uint8Array(8), u16(0), u16(0), u16(0), u16(0), MAT, u32(w << 16), u32(h << 16));
-        const vTrak = box("trak", vTkhd, vMdia);
+        const traks = [box("trak", vTkhd, vMdia)];
 
-        const traks = [vTrak];
         if (aSamples.length) {
           const aDurUnits = aSamples.reduce((s, x) => s + x.dur, 0);
           const mp4a = box("mp4a", new Uint8Array(6), u16(1), new Uint8Array(8), u16(1), u16(16), u16(0), u16(0), u32(aScale << 16), buildEsds(aDesc, 128000));
@@ -413,9 +425,229 @@
           }
         };
       };
-    })();
+    }
 
-    // ==================== 1. CONSTANTS & STATE ====================
+    // ==================== 1. PURE STATELESS RENDERER FACTORY (WORKER & PREVIEW) ====================
+    function createPureRenderer() {
+      const clamp01 = v => Math.max(0, Math.min(1, v));
+      const ease = t => { t = clamp01(t); return t * t * (3 - 2 * t); };
+      const easeOutBack = t => { t = clamp01(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+      const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+
+      function drawSinglePhoto(ctx, item, p, t, w, h, alphaOverride, isExport, st, imgMap) {
+        const img = imgMap.get(item.id); if (!img) return;
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if (!iw || !ih) return;
+        const m = item.cam || "Dolly Zoom In", ep = ease(p), base = Math.max(w / iw, h / ih);
+        let sc = base, dx = 0, dy = 0, rot = 0, blur = 0, flare = 0, bars = false;
+        if (st.moving) { sc *= 1 + 0.02 * Math.sin(t * 1.3); dx += Math.sin(t * 0.9) * w * 0.007; dy += Math.cos(t * 1.1) * h * 0.005; }
+        let fx = 0, fy = 0;
+        if (st.smartCrop && item.focal) { fx = (0.5 - item.focal.x) * Math.max(0, (iw * base - w) / 2) * 1.3; fy = (0.5 - item.focal.y) * Math.max(0, (ih * base - h) / 2) * 1.3; }
+        const rx = Math.max(w * 0.08, (iw * base * 1.18 - w) * 0.35), ry = Math.max(h * 0.05, (ih * base * 1.18 - h) * 0.35);
+
+        if (m.includes("Dolly Zoom In") || m.includes("Push") || m.includes("Slow Mo") || m.includes("Hero Finale")) sc *= 1 + 0.20 * ep;
+        else if (m.includes("Dolly Zoom Out") || m.includes("Pull")) sc *= 1.22 - 0.20 * ep;
+        else if (m.includes("Ken Burns Kushoto")) { sc *= 1.16; dx -= rx * (1 - ep); dy -= ry * 0.35 * (1 - ep); }
+        else if (m.includes("Ken Burns Kulia")) { sc *= 1.16; dx += rx * (1 - ep); dy -= ry * 0.35 * (1 - ep); }
+        else if (m.includes("Ken Burns Juu")) { sc *= 1.16; dy -= ry * (1 - ep); }
+        else if (m.includes("Ken Burns Chini")) { sc *= 1.16; dy += ry * (1 - ep); }
+        else if (m.includes("Pan Kushoto")) { sc *= 1.18; dx += rx * (1 - ep); }
+        else if (m.includes("Pan Kulia")) { sc *= 1.18; dx -= rx * (1 - ep); }
+        else if (m.includes("Pan Juu")) { sc *= 1.18; dy += ry * (1 - ep); }
+        else if (m.includes("Pan Chini")) { sc *= 1.18; dy -= ry * (1 - ep); }
+        else if (m.includes("2.5D Moving") || m.includes("Dreamy") || m.includes("Breeze")) { sc *= 1.13 + 0.04 * Math.sin(ep * Math.PI); dx += Math.sin(ep * Math.PI * 2) * w * 0.025; dy += Math.cos(ep * Math.PI * 2) * h * 0.015; }
+        else if (m.includes("Breathing")) { sc *= 1.07 + 0.07 * Math.sin(ep * Math.PI); rot = Math.sin(ep * Math.PI * 2) * 0.016; }
+        else if (m.includes("Orbit")) { sc *= 1.16; dx += Math.cos(ep * Math.PI * 2) * w * 0.02; dy += Math.sin(ep * Math.PI * 2) * h * 0.015; }
+        else if (m.includes("Horizon") || m.includes("Levitate")) { sc *= 1.12; dy -= Math.sin(ep * Math.PI) * h * 0.03; }
+        else if (m.includes("Diagonal Glide NE")) { sc *= 1.18; dx -= rx * 0.6 * (1 - ep); dy += ry * 0.5 * (1 - ep); }
+        else if (m.includes("Diagonal Glide NW")) { sc *= 1.18; dx += rx * 0.6 * (1 - ep); dy += ry * 0.5 * (1 - ep); }
+        else if (m.includes("Diagonal Glide SE")) { sc *= 1.18; dx -= rx * 0.6 * (1 - ep); dy -= ry * 0.5 * (1 - ep); }
+        else if (m.includes("Diagonal Glide SW")) { sc *= 1.18; dx += rx * 0.6 * (1 - ep); dy -= ry * 0.5 * (1 - ep); }
+        else if (m.includes("Corner Push")) { sc *= 1.08 + 0.14 * ep; dx += (m.includes("-L") ? 1 : -1) * w * 0.03 * ep; dy += (m.includes("Top") ? 1 : -1) * h * 0.03 * ep; }
+        else if (m.includes("Pendulum")) { sc *= 1.13; rot = Math.sin(ep * Math.PI * 2) * 0.035; }
+        else if (m.includes("Wave")) { sc *= 1.12; dx += Math.sin(ep * Math.PI * 3) * w * 0.022; }
+        else if (m.includes("Pulse")) sc *= 1 + 0.06 * Math.sin(ep * Math.PI * 4);
+        else if (m.includes("Handheld") || m.includes("Quake")) { sc *= 1.08; dx += Math.sin(t * 9) * 4; dy += Math.cos(t * 7) * 4; }
+        else if (m.includes("Focus") && !isExport) { sc *= 1.08 + 0.06 * ep; blur = m.includes("Out") ? ep * 6 : (1 - ep) * 7; }
+        else if (m.includes("Slide Kushoto")) dx -= w * 0.16 * (1 - ep);
+        else if (m.includes("Slide Kulia")) dx += w * 0.16 * (1 - ep);
+        else if (m.includes("Slide Juu")) dy -= h * 0.14 * (1 - ep);
+        else if (m.includes("Slide Chini")) dy += h * 0.14 * (1 - ep);
+        else if (m.includes("Rotate Drift R")) { sc *= 1.16; rot = ep * 0.045; }
+        else if (m.includes("Rotate Drift L")) { sc *= 1.16; rot = -ep * 0.045; }
+        else if (m.includes("Rotate + Zoom")) { sc *= 1.05 + 0.16 * ep; rot = ep * 0.06; }
+        else if (m.includes("3D Tilt")) sc *= 1.1 - 0.14 * Math.abs(Math.sin(ep * Math.PI));
+        else if (m.includes("Spring") || m.includes("Elastic")) sc *= 0.92 + 0.12 * easeOutBack(p);
+        else if (m.includes("Bounce")) dy -= Math.abs(Math.sin(ep * Math.PI * 3)) * h * 0.025;
+        else if (m.includes("Zoom Bounce")) sc *= 1 + 0.12 * Math.sin(ep * Math.PI * 3) * (1 - ep);
+        else if (m.includes("Whip Push")) sc *= 1 + 0.28 * (p * p);
+        else if (m.includes("Flare") || m.includes("Sweep")) { sc *= 1 + 0.14 * ep; flare = Math.sin(ep * Math.PI); }
+        if (m.includes("Cinematic Bars")) bars = true;
+
+        const dw = iw * sc, dh = ih * sc;
+        ctx.save(); ctx.globalAlpha = clamp01(alphaOverride); ctx.translate(w / 2 + dx + fx, h / 2 + dy + fy); ctx.rotate(rot);
+        if (!isExport && "filter" in ctx) {
+          let flt = "";
+          if (st.deAi) {
+            const lum = item.avg ? (item.avg.r * 0.299 + item.avg.g * 0.587 + item.avg.b * 0.114) / 255 : 0.5;
+            flt = `contrast(1.06) saturate(0.93) brightness(${(1 + (0.52 - lum) * 0.15).toFixed(3)}) sepia(0.04)`;
+          }
+          if (st.look === "tiktok") flt += " brightness(1.07) saturate(1.22) contrast(1.08)";
+          else if (st.look === "cinema") flt += " contrast(1.14) saturate(1.08) sepia(0.15) brightness(0.97)";
+          else if (st.look === "dramatic") flt += " contrast(1.24) brightness(0.88) saturate(0.85)";
+          if (blur > 0.2) flt += ` blur(${blur.toFixed(1)}px)`;
+          if (flt) ctx.filter = flt.trim();
+        }
+        ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+        if (!isExport && "filter" in ctx) ctx.filter = "none";
+        ctx.restore();
+        if (flare > 0.01) { ctx.save(); ctx.globalAlpha = flare * 0.28; const g = ctx.createRadialGradient(w * ep, h * 0.25, 10, w * ep, h * 0.25, w * 0.7); g.addColorStop(0, "rgba(255,215,130,1)"); g.addColorStop(1, "rgba(255,160,60,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); ctx.restore(); }
+        if (bars) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h * 0.07); ctx.fillRect(0, h * 0.93, w, h * 0.07); }
+      }
+
+      function drawWithTransition(ctx, prevItem, curItem, u, curProg, t, w, h, isExport, st, imgMap) {
+        const tr = curItem.trans || "Crossfade Laini", e = ease(u);
+        drawSinglePhoto(ctx, prevItem, 1, t, w, h, 1, isExport, st, imgMap);
+        ctx.save();
+        if (tr === "Crossfade Laini" || tr === "Blur Dissolve" || tr === "Ripple Soft") drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport, st, imgMap);
+        else if (tr === "Cross-Zoom In" || tr === "Zoom Blur Cut") { ctx.translate(w/2,h/2); ctx.scale(.85+.15*e,.85+.15*e); ctx.translate(-w/2,-h/2); drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport, st, imgMap); }
+        else if (tr === "Cross-Zoom Out") { ctx.translate(w/2,h/2); ctx.scale(1.25-.25*e,1.25-.25*e); ctx.translate(-w/2,-h/2); drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport, st, imgMap); }
+        else if (tr.includes("Whip") || tr.includes("Push") || tr.includes("Roll")) {
+          const dx = tr.includes("Kushoto") ? w*(1-e) : tr.includes("Kulia") ? -w*(1-e) : 0, dy = tr.includes("Juu") || tr.includes("Roll") ? h*(1-e) : tr.includes("Chini") ? -h*(1-e) : 0;
+          ctx.translate(dx, dy); drawSinglePhoto(ctx, curItem, curProg, t, w, h, 1, isExport, st, imgMap);
+        } else if (tr === "Circle Iris") { ctx.beginPath(); ctx.arc(w/2,h/2,Math.max(w,h)*.8*e,0,Math.PI*2); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport,st,imgMap); }
+        else if (tr === "Diamond Iris") { const r=Math.max(w,h)*.9*e; ctx.beginPath(); ctx.moveTo(w/2,h/2-r); ctx.lineTo(w/2+r,h/2); ctx.lineTo(w/2,h/2+r); ctx.lineTo(w/2-r,h/2); ctx.closePath(); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport,st,imgMap); }
+        else if (tr === "Star Iris") { const r=Math.max(w,h)*.85*e; ctx.beginPath(); for(let k=0;k<10;k++){const rr=k%2===0?r:r*.42,ang=-Math.PI/2+k*Math.PI/5; k===0?ctx.moveTo(w/2+Math.cos(ang)*rr,h/2+Math.sin(ang)*rr):ctx.lineTo(w/2+Math.cos(ang)*rr,h/2+Math.sin(ang)*rr);} ctx.closePath(); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport,st,imgMap); }
+        else if (tr === "Split Wima" || tr === "Curtain Open") { ctx.beginPath(); ctx.rect(w/2-(w/2)*e,0,w*e,h); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport,st,imgMap); }
+        else if (tr === "Split Mlalo") { ctx.beginPath(); ctx.rect(0,h/2-(h/2)*e,w,h*e); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport,st,imgMap); }
+        else if (tr === "Diagonal Wipe" || tr === "Clock Wipe") { ctx.beginPath(); ctx.rect(0,0,w*e,h*Math.min(1,e*1.3)); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport,st,imgMap); }
+        else if (tr === "Venetian Blinds") { ctx.beginPath(); for(let s=0;s<6;s++) ctx.rect(0,(s*h)/6,w,(h/6)*e); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport,st,imgMap); }
+        else if (tr.includes("Spin")) { ctx.translate(w/2,h/2); ctx.rotate((1-e)*(tr.includes("R")?.6:-.6)); ctx.scale(.7+.3*e,.7+.3*e); ctx.translate(-w/2,-h/2); drawSinglePhoto(ctx,curItem,curProg,t,w,h,e,isExport,st,imgMap); }
+        else if (tr === "Glitch Cut") { ctx.translate((hash(Math.floor(u*18))-.5)*28*(1-e),0); drawSinglePhoto(ctx,curItem,curProg,t,w,h,e,isExport,st,imgMap); }
+        else drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport, st, imgMap);
+        ctx.restore();
+        if (tr === "Light Burn Flash" || tr === "Camera White Flash") { ctx.fillStyle = tr.includes("Light") ? `rgba(255,210,120,${Math.sin(u*Math.PI)*.65})` : `rgba(255,255,255,${Math.sin(u*Math.PI)*.75})`; ctx.fillRect(0,0,w,h); }
+        else if (tr === "Dark Dip") { ctx.fillStyle = `rgba(0,0,0,${Math.sin(u*Math.PI)*.85})`; ctx.fillRect(0,0,w,h); }
+      }
+
+      return function renderFramePure(ctx, t, w, h, isExport, st, imgMap, pngMap) {
+        ctx.save(); ctx.fillStyle = "#05080f"; ctx.fillRect(0, 0, w, h);
+        const covD = st.covD, totalDur = st.totalDur, inCover = covD > 0 && t < covD;
+
+        if (!st.images.length && !st.hasCustomCover) {
+          ctx.fillStyle = "#e2e8f0"; ctx.textAlign = "center"; ctx.font = `800 ${Math.round(w * 0.048)}px sans-serif`;
+          ctx.fillText("Weka Picha 5–6 au Cover", w / 2, h / 2 - 12);
+          ctx.fillStyle = "#94a3b8"; ctx.font = `400 ${Math.round(w * 0.028)}px sans-serif`;
+          ctx.fillText("100% Offline • Rekodi wakati video ikijipakua nyuma!", w / 2, h / 2 + 24);
+          ctx.restore(); return "";
+        }
+
+        let activeHud = "—";
+        if (inCover) {
+          const covKey = st.hasCustomCover ? "__cover__" : st.images[0]?.id;
+          const covImg = imgMap.get(covKey);
+          if (covImg) {
+            const cw = covImg.naturalWidth || covImg.width, ch = covImg.naturalHeight || covImg.height;
+            if (cw && ch) { const base = Math.max(w / cw, h / ch) * (1 + 0.06 * ease(t / covD)); ctx.drawImage(covImg, (w - cw * base) / 2, (h - ch * base) / 2, cw * base, ch * base); }
+          }
+          ctx.fillStyle = `rgba(0,0,0,${st.coverDim / 100})`; ctx.fillRect(0, 0, w, h);
+          const g = ctx.createLinearGradient(0, h * 0.35, 0, h * 0.85); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.75)");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          const p = easeOutBack(Math.min(1, t / 0.45));
+          ctx.save(); ctx.translate(w / 2, h * 0.50); ctx.scale(p, p); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          if (st.coverSub.trim()) {
+            const sfs = Math.round(w * 0.036); ctx.font = `900 ${sfs}px sans-serif`; const sbw = ctx.measureText(st.coverSub.trim()).width + 26;
+            ctx.fillStyle = "#ef4444"; ctx.fillRect(-sbw / 2, -h * 0.11 - sfs * 0.65, sbw, sfs * 1.3);
+            ctx.fillStyle = "#fff"; ctx.fillText(st.coverSub.trim(), 0, -h * 0.11);
+          }
+          if (st.coverTitle.trim()) {
+            const cfs = st.coverSize * (w / 720); ctx.font = `900 ${cfs}px Impact,'Arial Black',sans-serif`;
+            const lines = []; let cur = "";
+            for (const wd of st.coverTitle.trim().split(" ")) { const test = cur ? cur + " " + wd : wd; if (ctx.measureText(test).width > w * 0.86 && cur) { lines.push(cur); cur = wd; } else cur = test; }
+            if (cur) lines.push(cur);
+            lines.forEach((ln, idx) => { const ly = idx * cfs * 1.15; ctx.lineWidth = Math.max(4, cfs * 0.12); ctx.strokeStyle = "#000"; ctx.strokeText(ln, 0, ly); ctx.fillStyle = st.coverColor; ctx.fillText(ln, 0, ly); });
+          }
+          ctx.restore();
+        } else if (st.images.length) {
+          const bodyDur = Math.max(0.4, totalDur - covD), bt = t - covD, clipDur = bodyDur / st.images.length;
+          const idx = Math.min(st.images.length - 1, Math.floor(bt / clipDur));
+          const localT = bt - idx * clipDur, prog = clamp01(localT / clipDur), trDur = Math.min(0.45, clipDur * 0.28);
+          if (idx > 0 && localT < trDur) drawWithTransition(ctx, st.images[idx - 1], st.images[idx], localT / trDur, prog, t, w, h, isExport, st, imgMap);
+          else drawSinglePhoto(ctx, st.images[idx], prog, t, w, h, 1, isExport, st, imgMap);
+          activeHud = `${st.images[idx].cam} • ${st.images[idx].trans}`;
+        }
+
+        if (st.particles && !inCover) {
+          ctx.save();
+          const lx = w * (0.2 + 0.6 * Math.sin(t * 0.4)), lg = ctx.createRadialGradient(lx, h * 0.15, 8, lx, h * 0.15, w * 0.65);
+          lg.addColorStop(0, "rgba(251,191,36,0.14)"); lg.addColorStop(1, "rgba(251,191,36,0)");
+          ctx.fillStyle = lg; ctx.fillRect(0, 0, w, h);
+          for (let i = 0; i < 16; i++) {
+            const px = ((hash(i * 11) + t * 0.03 * (0.5 + hash(i))) % 1) * w, py = ((hash(i * 17) - t * 0.04 * (0.5 + hash(i + 5)) + 10) % 1) * h;
+            ctx.fillStyle = `rgba(255,255,255,${0.08 + hash(i * 3) * 0.16})`; ctx.beginPath(); ctx.arc(px, py, 1.5 + hash(i * 9) * 2, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+        if (st.deAi && !inCover) {
+          ctx.save();
+          for (let g = 0; g < 30; g++) { ctx.fillStyle = `rgba(255,255,255,${0.015 + hash(g + t * 20) * 0.025})`; ctx.fillRect(hash(g * 3 + Math.floor(t * 14)) * w, hash(g * 7 + Math.floor(t * 14)) * h, 1.5, 1.5); }
+          ctx.restore();
+        }
+
+        for (const ov of st.pngs) {
+          if ((ov.when === "cover" && !inCover) || (ov.when === "nocover" && inCover)) continue;
+          const pImg = pngMap.get(ov.id); if (!pImg) continue;
+          const pw = pImg.naturalWidth || pImg.width, ph = pImg.naturalHeight || pImg.height;
+          if (!pw || !ph) continue;
+          let dy = 0, sc = 1, rot = (ov.rot * Math.PI) / 180;
+          if (ov.anim === "Float") dy = Math.sin(t * 2.2) * h * 0.012;
+          else if (ov.anim === "Pulse") sc = 1 + 0.06 * Math.sin(t * 4);
+          else if (ov.anim === "Spin") rot += t * 0.5;
+          const tW = Math.min(w, h) * (ov.scale / 100) * sc, ratio = ph ? pw / ph : 1;
+          const dW = tW * Math.max(0.3, Math.min(3, ratio)), dH = tW;
+          ctx.save(); ctx.globalAlpha = clamp01(ov.opacity / 100);
+          if (ov.brightness !== 100 && "filter" in ctx) ctx.filter = `brightness(${ov.brightness}%)`;
+          ctx.translate(ov.x * w, ov.y * h + dy); ctx.rotate(rot); ctx.drawImage(pImg, -dW / 2, -dH / 2, dW, dH);
+          if ("filter" in ctx) ctx.filter = "none";
+          ctx.restore();
+          if (!isExport && ov.id === st.selectedPngId) { ctx.save(); ctx.translate(ov.x * w, ov.y * h + dy); ctx.rotate(rot); ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.strokeRect(-dW / 2 - 4, -dH / 2 - 4, dW + 8, dH + 8); ctx.restore(); }
+        }
+
+        if (st.hookText.trim() && !inCover) {
+          const an = st.hookAnim, pn = (t % 2.0) / 2.0; let str = st.hookText.trim(), sc = 1, dy = 0, al = 1;
+          if (an === "Pop Elastic" || an === "Spring Drop") sc = pn < 0.25 ? easeOutBack(pn / 0.25) : 1;
+          else if (an === "Slide Juu") { dy = (1 - ease(Math.min(1, pn * 2.5))) * 35; al = Math.min(1, pn * 3); }
+          else if (an === "Fade Smooth") al = 0.4 + 0.6 * Math.abs(Math.sin(pn * Math.PI));
+          else if (an === "Zoom Punch" || an === "Beat Pop") sc = 1 + 0.08 * Math.sin(pn * Math.PI * 2);
+          else if (an === "Typewriter") str = str.slice(0, Math.max(1, Math.floor(pn * (str.length + 2))));
+          else if (an === "Neno kwa Neno") { const wd = str.split(" "); str = wd.slice(0, Math.max(1, Math.floor(pn * (wd.length + 1)))).join(" "); }
+          ctx.save(); ctx.globalAlpha = clamp01(al); ctx.translate(st.hookX * w, st.hookY * h + dy); ctx.scale(sc, sc);
+          ctx.textAlign = "center"; ctx.textBaseline = "middle"; const fs = Math.round(w * 0.062); ctx.font = `900 ${fs}px Impact,'Arial Black',sans-serif`;
+          if (an === "Glow Pulse") { ctx.shadowColor = st.hookColor; ctx.shadowBlur = 18; }
+          ctx.lineWidth = Math.max(3, fs * 0.12); ctx.strokeStyle = "#000"; ctx.strokeText(str, 0, 0);
+          ctx.fillStyle = an === "Gold Shine" ? "#fbbf24" : st.hookColor; ctx.fillText(str, 0, 0); ctx.restore();
+        }
+
+        if (st.subsOn && st.subsText.trim() && !inCover) {
+          const words = st.subsText.trim().split(/\s+/), wi = Math.min(words.length - 1, Math.floor(((t - covD) / Math.max(0.5, totalDur - covD)) * words.length));
+          const wd = (words[wi] || "").toUpperCase();
+          ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; const fs = Math.round(w * 0.05); ctx.font = `900 ${fs}px 'Arial Black',sans-serif`;
+          const bw = ctx.measureText(wd).width + 24; ctx.fillStyle = "#fbbf24"; ctx.fillRect(w/2 - bw/2, h*0.80 - fs*0.7, bw, fs*1.4); ctx.fillStyle = "#000"; ctx.fillText(wd, w/2, h*0.80); ctx.restore();
+        }
+
+        if (st.brandText.trim()) {
+          ctx.save(); ctx.globalAlpha = 0.78; ctx.textAlign = "center"; ctx.font = `700 ${Math.round(w * 0.032)}px sans-serif`;
+          ctx.lineWidth = 3; ctx.strokeStyle = "#000"; ctx.strokeText(st.brandText.trim(), w/2, h*0.94); ctx.fillStyle = "#fff"; ctx.fillText(st.brandText.trim(), w/2, h*0.94); ctx.restore();
+        }
+
+        ctx.fillStyle = "#fbbf24"; ctx.fillRect(0, h - 6, w * clamp01(t / totalDur), 6); ctx.restore();
+        return activeHud;
+      };
+    }
+
+    const renderFramePure = createPureRenderer();
+    const MP4 = createMP4Factory();
+
+    // ==================== 2. CONSTANTS & STATE ====================
     const CAM_MOTIONS = [
       "Dolly Zoom In","Dolly Zoom Out","Ken Burns Kushoto","Ken Burns Kulia","Ken Burns Juu","Ken Burns Chini",
       "Pan Kushoto","Pan Kulia","Pan Juu","Pan Chini","2.5D Moving Float","2.5D Breathing + Tilt",
@@ -442,7 +674,7 @@
     const PLATFORMS = [{id:"9:16",label:"TikTok / Reels (9:16)"},{id:"16:9",label:"Facebook / YT (16:9)"},{id:"1:1",label:"FB Square (1:1)"}];
 
     const S = {
-      platform:"9:16", quality:"720p", fps:30, speed:"turbo",
+      platform:"9:16", quality:"720p", fps:30, speed:"turbo", autoDownload:true,
       images:[], selectedImgId:null,
       mood:"balanced", look:"natural", deAi:true, smartCrop:true, moving:true, particles:true,
       coverOn:true, coverBeforeVoice:false, coverDur:1.5, coverCustomUrl:null,
@@ -450,39 +682,40 @@
       pngs:[], selectedPngId:null,
       hookText:"", hookX:0.5, hookY:0.16, hookAnim:"Pop Elastic", hookColor:"#ffffff", brandText:"", subsOn:false, subsText:"",
       rawVoiceBuf:null, voiceBuf:null, voiceUndo:[], musicBuf:null,
-      autoClean:true, keepSpaceWithMusic:true, gateLvl:3, fullness:80, duckOn:true, musicVol:0.42, duckFloor:0.06,
+      rawMicMode:true, autoClean:true, voicePreset:"studio", studioDenoise:true, keepSpaceWithMusic:true, gateLvl:3, fullness:85,
+      duckOn:true, musicVol:0.42, duckFloor:0.06,
       selRange:null, playing:false, currentTime:0, playStartWall:0, playOffset:0, rafId:0,
       recording:false, mediaRec:null, recChunks:[], micRaf:0,
-      exporting:false, cancelExp:false, waveCache:null
+      waveCache:null
     };
 
     const $ = id => document.getElementById(id);
     const imgCache = new Map(), pngCache = new Map();
-    let expImgCache = new Map(), audioCtx = null, liveSources = [];
+    const exportJobs = [];
+    let workerRunning = false, audioCtx = null, liveSources = [];
 
     const getCtx = () => audioCtx || (audioCtx = new (window.AudioContext || window.webkitAudioContext)());
     const uid = () => Math.random().toString(36).slice(2, 9);
     const clamp01 = v => Math.max(0, Math.min(1, v));
-    const ease = t => { t = clamp01(t); return t * t * (3 - 2 * t); };
-    const easeOutBack = t => { t = clamp01(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
-    const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
     const fmtT = s => { s = Math.max(0, s || 0); const m = Math.floor(s / 60); return `${String(m).padStart(2,"0")}:${(s - m*60).toFixed(1).padStart(4,"0")}`; };
     const setStatus = m => $("statusLine").textContent = m;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
 
     const getCoverDur = () => (S.coverOn && (S.images.length || S.coverCustomUrl)) ? S.coverDur : 0;
     const getVoiceOffset = () => (S.coverBeforeVoice ? getCoverDur() : 0);
     const getTotalDur = () => S.voiceBuf ? Math.max(0.5, getVoiceOffset() + S.voiceBuf.duration) : (S.images.length ? Math.max(6, S.images.length * 3) : 15);
 
-    function getDims() {
-      const ls = S.quality === "1080p" ? 1920 : 1280, ss = S.quality === "1080p" ? 1080 : 720;
-      return S.platform === "9:16" ? { w:ss, h:ls } : S.platform === "1:1" ? { w:ss, h:ss } : { w:ls, h:ss };
+    function getDims(plat = S.platform, qual = S.quality) {
+      const ls = qual === "1080p" ? 1920 : 1280, ss = qual === "1080p" ? 1080 : 720;
+      return plat === "9:16" ? { w:ss, h:ls } : plat === "1:1" ? { w:ss, h:ss } : { w:ls, h:ss };
     }
 
     function updateMeta() {
       const dur = getTotalDur(), br = S.quality === "1080p" ? 3200000 : 1800000;
       $("chipMeta").textContent = `${S.images.length} Picha • ${fmtT(dur)}`;
       $("estSize").textContent = `Ukubwa: ~${((dur * (br + 128000)) / 8 / 1048576).toFixed(1)} MB`;
-      $("voiceStats").textContent = S.voiceBuf ? `${S.voiceBuf.duration.toFixed(1)}s • Safi` : "Hakuna sauti bado";
+      $("voiceStats").textContent = S.voiceBuf ? `${S.voiceBuf.duration.toFixed(1)}s • Studio Safi` : "Hakuna sauti bado";
       $("chipSync").textContent = S.voiceBuf ? "✓ Mwisho wa Voice = Mwisho wa Video" : "✓ Tayari";
       $("btnWaveDel").disabled = !S.selRange || !S.voiceBuf;
       $("btnWaveKeep").disabled = !S.selRange || !S.voiceBuf;
@@ -491,21 +724,143 @@
       $("btnStripAllSil").disabled = !S.voiceBuf;
     }
 
-    // ==================== 2. SMART SILENCE + VOICE STUDIO ====================
+    // ==================== 3. PURE-JS SPECTRAL DE-NOISER + PRO STUDIO MASTERING ====================
+    function fftRadix2(re, im, invert) {
+      const N = re.length;
+      for (let i = 1, j = 0; i < N; i++) {
+        let bit = N >> 1;
+        for (; j & bit; bit >>= 1) j ^= bit;
+        j ^= bit;
+        if (i < j) { const tr = re[i]; re[i] = re[j]; re[j] = tr; const ti = im[i]; im[i] = im[j]; im[j] = ti; }
+      }
+      for (let len = 2; len <= N; len <<= 1) {
+        const ang = (2 * Math.PI / len) * (invert ? 1 : -1);
+        const wlenRe = Math.cos(ang), wlenIm = Math.sin(ang);
+        for (let i = 0; i < N; i += len) {
+          let wRe = 1, wIm = 0;
+          for (let j = 0; j < len / 2; j++) {
+            const idx1 = i + j, idx2 = idx1 + len / 2;
+            const uRe = re[idx1], uIm = im[idx1];
+            const vRe = re[idx2] * wRe - im[idx2] * wIm;
+            const vIm = re[idx2] * wIm + im[idx2] * wRe;
+            re[idx1] = uRe + vRe; im[idx1] = uIm + vIm;
+            re[idx2] = uRe - vRe; im[idx2] = uIm - vIm;
+            const nw = wRe * wlenRe - wIm * wlenIm;
+            wIm = wRe * wlenIm + wIm * wlenRe; wRe = nw;
+          }
+        }
+      }
+      if (invert) { for (let i = 0; i < N; i++) { re[i] /= N; im[i] /= N; } }
+    }
+
+    async function spectralDenoise(input, gateLvl) {
+      const N = 1024, H = 256, half = N / 2 + 1;
+      if (input.length < N * 2) return input;
+      const win = new Float32Array(N);
+      for (let i = 0; i < N; i++) win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / N));
+
+      const frames = [];
+      for (let pos = 0; pos + N <= input.length; pos += H) {
+        let e = 0;
+        for (let i = 0; i < N; i++) e += input[pos + i] * input[pos + i];
+        frames.push({ pos, rms: Math.sqrt(e / N) });
+      }
+      if (frames.length < 6) return input;
+
+      const sortedRms = frames.map(f => f.rms).sort((a, b) => a - b);
+      const medianRms = sortedRms[Math.floor(sortedRms.length * 0.5)] || 0.02;
+      const maxNoiseRms = Math.min(0.04, Math.max(0.002, medianRms * 0.45));
+      const quietFrames = frames.filter(f => f.rms > 1e-6 && f.rms <= maxNoiseRms).sort((a, b) => a.rms - b.rms);
+
+      // Hakuna ukimya wa kutosha kupima kelele -> punguza kidogo sana au ruka kulinda sauti
+      const useQuiet = quietFrames.length >= 3 ? quietFrames.slice(0, Math.min(24, quietFrames.length)) : frames.slice().sort((a, b) => a.rms - b.rms).slice(0, 4);
+      if (!useQuiet.length || (quietFrames.length < 3 && useQuiet[0].rms > 0.035)) return input;
+
+      const noiseMag = new Float32Array(half);
+      const re = new Float32Array(N), im = new Float32Array(N);
+      for (const qf of useQuiet) {
+        for (let i = 0; i < N; i++) { re[i] = input[qf.pos + i] * win[i]; im[i] = 0; }
+        fftRadix2(re, im, false);
+        for (let k = 0; k < half; k++) noiseMag[k] += Math.hypot(re[k], im[k]);
+      }
+      for (let k = 0; k < half; k++) noiseMag[k] /= useQuiet.length;
+
+      const out = new Float32Array(input.length);
+      const alpha = quietFrames.length >= 3 ? (1.15 + gateLvl * 0.25) : 0.75;
+      const minGain = 0.07;
+      const prevGain = new Float32Array(half).fill(1);
+      const rawGain = new Float32Array(half);
+      const smoothGain = new Float32Array(half);
+
+      for (let fIdx = 0; fIdx < frames.length; fIdx++) {
+        const pos = frames[fIdx].pos;
+        for (let i = 0; i < N; i++) { re[i] = input[pos + i] * win[i]; im[i] = 0; }
+        fftRadix2(re, im, false);
+
+        for (let k = 0; k < half; k++) {
+          const mag = Math.hypot(re[k], im[k]);
+          const nFloor = noiseMag[k] * alpha;
+          const g = mag > 1e-9 ? Math.max(minGain, (mag - nFloor) / mag) : minGain;
+          rawGain[k] = 0.65 * g + 0.35 * prevGain[k];
+          prevGain[k] = rawGain[k];
+        }
+        for (let k = 0; k < half; k++) {
+          const gL = rawGain[Math.max(0, k - 1)], gC = rawGain[k], gR = rawGain[Math.min(half - 1, k + 1)];
+          smoothGain[k] = 0.22 * gL + 0.56 * gC + 0.22 * gR;
+        }
+        for (let k = 0; k < half; k++) {
+          const g = smoothGain[k];
+          re[k] *= g; im[k] *= g;
+          if (k > 0 && k < N / 2) { re[N - k] *= g; im[N - k] *= g; }
+        }
+        fftRadix2(re, im, true);
+        for (let i = 0; i < N; i++) out[pos + i] += re[i] * win[i];
+        if (fIdx % 350 === 0) await sleep(0);
+      }
+
+      const normFactor = 1.5; // 75% overlap Hann squared sum = 1.5
+      for (let i = 0; i < out.length; i++) out[i] /= normFactor;
+      return out;
+    }
+
+    function makeAnalogWarmthCurve(amount) {
+      const n = 2048, curve = new Float32Array(n), drive = 1 + amount * 1.35, norm = Math.tanh(drive);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / (n - 1) - 1;
+        curve[i] = Math.tanh(x * drive) / norm;
+      }
+      return curve;
+    }
+
     async function processVoice(rawBuf, forceStripAll = false) {
       if (!rawBuf) return null;
-      const sr = rawBuf.sampleRate, raw = rawBuf.getChannelData(0);
+      const sr = rawBuf.sampleRate;
+      const srcRaw = rawBuf.getChannelData(0);
+
+      // 1. Ondoa DC Offset
+      let mean = 0;
+      for (let i = 0; i < srcRaw.length; i++) mean += srcRaw[i];
+      mean /= Math.max(1, srcRaw.length);
+      let cleanIn = new Float32Array(srcRaw.length);
+      for (let i = 0; i < srcRaw.length; i++) cleanIn[i] = srcRaw[i] - mean;
+
+      // 2. Spectral De-Noise (Kama imewashwa)
+      if (S.studioDenoise) {
+        cleanIn = await spectralDenoise(cleanIn, S.gateLvl);
+      }
+
+      // 3. Smart Silence Trimming / Gate
       const stripMiddle = forceStripAll || (S.autoClean && !(S.musicBuf && S.keepSpaceWithMusic));
-      const step = Math.max(1, Math.floor(sr * 0.02)), nWin = Math.ceil(raw.length / step);
+      const step = Math.max(1, Math.floor(sr * 0.02)), nWin = Math.ceil(cleanIn.length / step);
       const rms = new Float32Array(nWin);
       for (let i = 0; i < nWin; i++) {
-        let s = 0, len = Math.min(step, raw.length - i * step);
-        for (let j = 0; j < len; j++) s += raw[i * step + j] ** 2;
+        let s = 0, len = Math.min(step, cleanIn.length - i * step);
+        for (let j = 0; j < len; j++) s += cleanIn[i * step + j] ** 2;
         rms[i] = Math.sqrt(s / Math.max(1, len));
       }
       const sorted = Float32Array.from(rms).sort();
-      const floor = sorted[Math.floor(sorted.length * 0.12)] || 0.004;
-      const thresh = Math.min((sorted[sorted.length - 1] || 0.05) * 0.35, Math.max(0.008, floor * [1.5, 2.1, 2.7, 3.5, 4.5][S.gateLvl - 1]));
+      const floor = sorted[Math.floor(sorted.length * 0.12)] || 0.003;
+      const thresh = Math.min((sorted[sorted.length - 1] || 0.05) * 0.34, Math.max(0.006, floor * [1.5, 2.0, 2.6, 3.4, 4.3][S.gateLvl - 1]));
 
       let firstActive = 0, lastActive = nWin - 1;
       while (firstActive < nWin && rms[firstActive] <= thresh) firstActive++;
@@ -521,45 +876,113 @@
         const padded = Array.from(merged);
         for (let f = 0; f < nWin; f++) if (merged[f]) for (let k = Math.max(0, f - 4); k <= Math.min(nWin - 1, f + 6); k++) padded[k] = true;
         const chunks = []; let st = -1;
-        for (let f = 0; f <= nWin; f++) { if (f < nWin && padded[f]) { if (st === -1) st = f; } else if (st !== -1) { chunks.push([st * step, Math.min(raw.length, f * step)]); st = -1; } }
-        if (!chunks.length) working = new Float32Array(raw);
+        for (let f = 0; f <= nWin; f++) { if (f < nWin && padded[f]) { if (st === -1) st = f; } else if (st !== -1) { chunks.push([st * step, Math.min(cleanIn.length, f * step)]); st = -1; } }
+        if (!chunks.length) working = new Float32Array(cleanIn);
         else {
           const xf = Math.floor(sr * 0.035), out = [];
           for (const [s, e] of chunks) {
-            if (!out.length) { for (let k = s; k < e; k++) out.push(raw[k]); continue; }
+            if (!out.length) { for (let k = s; k < e; k++) out.push(cleanIn[k]); continue; }
             const ov = Math.min(xf, e - s, out.length);
-            for (let k = 0; k < ov; k++) { const t = k / Math.max(1, ov); out[out.length - ov + k] = out[out.length - ov + k] * (1 - t) + raw[s + k] * t; }
-            for (let k = s + ov; k < e; k++) out.push(raw[k]);
+            for (let k = 0; k < ov; k++) { const t = k / Math.max(1, ov); out[out.length - ov + k] = out[out.length - ov + k] * (1 - t) + cleanIn[s + k] * t; }
+            for (let k = s + ov; k < e; k++) out.push(cleanIn[k]);
           }
           working = new Float32Array(out);
         }
       } else {
-        working = new Float32Array(raw.subarray(firstActive * step, Math.min(raw.length, (lastActive + 1) * step)));
+        working = new Float32Array(cleanIn.subarray(firstActive * step, Math.min(cleanIn.length, (lastActive + 1) * step)));
         let env = 0;
-        for (let i = 0; i < working.length; i++) { const a = Math.abs(working[i]); env = a > env ? env * 0.9 + a * 0.1 : env * 0.999 + a * 0.001; if (env < thresh * 0.8) working[i] *= Math.max(0.08, env / (thresh * 0.8)); }
+        for (let i = 0; i < working.length; i++) {
+          const a = Math.abs(working[i]);
+          env = a > env ? env * 0.9 + a * 0.1 : env * 0.999 + a * 0.001;
+          if (env < thresh * 0.75) working[i] *= Math.max(0.05, env / (thresh * 0.75));
+        }
       }
 
+      // Pre-level working buffer kabla ya Studio EQ & Compressors (hii inafanya mic za chini kabisa zipate nguvu sawa!)
+      let prePk = 0;
+      for (let i = 0; i < working.length; i++) prePk = Math.max(prePk, Math.abs(working[i]));
+      if (prePk > 1e-4 && prePk < 0.45) {
+        const preGain = Math.min(6.0, 0.55 / prePk);
+        for (let i = 0; i < working.length; i++) working[i] *= preGain;
+      }
+
+      // 4. Pro Studio Mastering Chain @ 48kHz
       const targetSr = 48000, len48 = Math.max(1, Math.ceil((working.length / sr) * targetSr));
       const off = new OfflineAudioContext(1, len48, targetSr);
       const sb = off.createBuffer(1, working.length, sr); sb.copyToChannel(working, 0);
       const src = off.createBufferSource(); src.buffer = sb;
+
       const f = S.fullness / 100;
-      const hp = off.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 90;
-      const warm = off.createBiquadFilter(); warm.type = "peaking"; warm.frequency.value = 175; warm.Q.value = 0.9; warm.gain.value = 3.5 * f;
-      const pres = off.createBiquadFilter(); pres.type = "peaking"; pres.frequency.value = 3200; pres.Q.value = 1.0; pres.gain.value = 3.0 * f;
-      const air = off.createBiquadFilter(); air.type = "highshelf"; air.frequency.value = 9500; air.gain.value = 1.6 * f;
-      const comp = off.createDynamicsCompressor(); comp.threshold.value = -19; comp.knee.value = 10; comp.ratio.value = 3.6; comp.attack.value = 0.004; comp.release.value = 0.16;
-      const gain = off.createGain(); gain.gain.value = 1 + 1.4 * f;
-      src.connect(hp); hp.connect(warm); warm.connect(pres); pres.connect(air); air.connect(comp); comp.connect(gain); gain.connect(off.destination);
+      const preset = S.voicePreset || "studio";
+      const cfg = {
+        studio:  { warm:4.0, mud:-3.2, mid:1.6, pres:3.5, deess:-2.0, air:3.0, sat:0.35, cRatio:4.2 },
+        radio:   { warm:5.6, mud:-3.6, mid:1.0, pres:2.4, deess:-2.4, air:2.0, sat:0.48, cRatio:4.6 },
+        viral:   { warm:2.4, mud:-2.8, mid:2.2, pres:4.6, deess:-1.8, air:3.8, sat:0.30, cRatio:4.5 },
+        natural: { warm:1.2, mud:-1.5, mid:0.6, pres:1.4, deess:-1.0, air:1.2, sat:0.10, cRatio:2.6 }
+      }[preset] || { warm:4.0, mud:-3.2, mid:1.6, pres:3.5, deess:-2.0, air:3.0, sat:0.35, cRatio:4.2 };
+
+      const scaleF = 0.45 + 0.55 * f;
+      const hp1 = off.createBiquadFilter(); hp1.type = "highpass"; hp1.frequency.value = 85; hp1.Q.value = 0.707;
+      const hp2 = off.createBiquadFilter(); hp2.type = "highpass"; hp2.frequency.value = 85; hp2.Q.value = 0.707;
+      const warm = off.createBiquadFilter(); warm.type = "peaking"; warm.frequency.value = 145; warm.Q.value = 0.85; warm.gain.value = cfg.warm * scaleF;
+      const demud = off.createBiquadFilter(); demud.type = "peaking"; demud.frequency.value = 350; demud.Q.value = 1.35; demud.gain.value = cfg.mud * scaleF;
+      const bodyMid = off.createBiquadFilter(); bodyMid.type = "peaking"; bodyMid.frequency.value = 1600; bodyMid.Q.value = 1.0; bodyMid.gain.value = cfg.mid * scaleF;
+      const pres = off.createBiquadFilter(); pres.type = "peaking"; pres.frequency.value = 3400; pres.Q.value = 1.05; pres.gain.value = cfg.pres * scaleF;
+      const deess = off.createBiquadFilter(); deess.type = "peaking"; deess.frequency.value = 6800; deess.Q.value = 2.2; deess.gain.value = cfg.deess;
+      const air = off.createBiquadFilter(); air.type = "highshelf"; air.frequency.value = 11500; air.gain.value = cfg.air * scaleF;
+
+      const shaper = off.createWaveShaper();
+      shaper.curve = makeAnalogWarmthCurve(cfg.sat * f);
+      shaper.oversample = "2x";
+
+      const comp1 = off.createDynamicsCompressor();
+      comp1.threshold.value = -25; comp1.knee.value = 14; comp1.ratio.value = 2.6; comp1.attack.value = 0.015; comp1.release.value = 0.22;
+
+      const comp2 = off.createDynamicsCompressor();
+      comp2.threshold.value = -15; comp2.knee.value = 7; comp2.ratio.value = cfg.cRatio; comp2.attack.value = 0.003; comp2.release.value = 0.095;
+
+      const makeUp = off.createGain();
+      makeUp.gain.value = 1.15 + 0.9 * f;
+
+      src.connect(hp1); hp1.connect(hp2); hp2.connect(warm); warm.connect(demud); demud.connect(bodyMid);
+      bodyMid.connect(pres); pres.connect(deess); deess.connect(air); air.connect(shaper);
+      shaper.connect(comp1); comp1.connect(comp2); comp2.connect(makeUp); makeUp.connect(off.destination);
       src.start(0);
+
       const res = await off.startRendering();
       const ch = res.getChannelData(0);
-      let pk = 0; for (let k = 0; k < ch.length; k++) pk = Math.max(pk, Math.abs(ch[k]));
-      const norm = pk > 0 ? Math.min(1.2, 0.89 / pk) : 1;
-      for (let k = 0; k < ch.length; k++) ch[k] = Math.max(-0.89, Math.min(0.89, Math.tanh(ch[k] * norm * 1.08) / Math.tanh(1.08)));
+
+      // 5. Broadcast Active-Speech Loudness Normalization (-14 dBFS RMS) + Smooth Limiter
+      let pk = 0;
+      for (let k = 0; k < ch.length; k++) pk = Math.max(pk, Math.abs(ch[k]));
+      let actSq = 0, actCnt = 0;
+      const gateActive = Math.max(0.01, pk * 0.05);
+      for (let k = 0; k < ch.length; k++) {
+        const a = Math.abs(ch[k]);
+        if (a > gateActive) { actSq += ch[k] * ch[k]; actCnt++; }
+      }
+      const activeRms = actCnt > 0 ? Math.sqrt(actSq / actCnt) : 0.08;
+      const targetRms = 0.16 + 0.06 * f; // ~ -14 dBFS broadcast target
+      const rmsGain = activeRms > 1e-4 ? Math.min(3.5, targetRms / activeRms) : 1;
+
+      const ceil = 0.91; // -0.8 dBFS ceiling
+      for (let k = 0; k < ch.length; k++) {
+        let v = ch[k] * rmsGain;
+        // Soft knee limiter juu ya 0.78 ili isikate kwa ukali
+        const av = Math.abs(v);
+        if (av > 0.78) {
+          const excess = av - 0.78;
+          const limited = 0.78 + 0.13 * Math.tanh(excess / 0.18);
+          v = (v < 0 ? -1 : 1) * Math.min(ceil, limited);
+        }
+        ch[k] = v;
+      }
 
       const saved = Math.max(0, rawBuf.duration - res.duration);
-      $("cleanReport").textContent = stripMiddle ? `✓ Ukimya ${saved.toFixed(1)}s umekatwa (${rawBuf.duration.toFixed(1)}s → ${res.duration.toFixed(1)}s) + Sauti Imejazwa.` : `🎵 Kuna muziki: Mwanzo/mwisho umekatwa (${res.duration.toFixed(1)}s), mapumziko ya kati yameachwa.`;
+      const dnTxt = S.studioDenoise ? "De-Noise ✓ + " : "";
+      $("cleanReport").textContent = stripMiddle
+        ? `🎙 Studio Master (${dnTxt}${preset.toUpperCase()}): Ukimya ${saved.toFixed(1)}s umekatwa (${res.duration.toFixed(1)}s) & Sauti Imeshiba (-14 LUFS).`
+        : `🎵 Studio Master (${dnTxt}${preset.toUpperCase()}): Kuna muziki — nafasi za kati zimebaki (${res.duration.toFixed(1)}s).`;
       return res;
     }
 
@@ -604,10 +1027,10 @@
       updateMeta(); drawWave(); drawStage(0);
     }
 
-    // ==================== 3. DUCKING & AUDIO MIX ====================
-    function buildProDuckEnvelope(voiceBuf, totalDur) {
+    // ==================== 4. DUCKING & AUDIO MIX ====================
+    function buildProDuckEnvelope(voiceBuf, totalDur, vOff, duckOn, musicVol, duckFloor) {
       const stepSec = 0.05, steps = Math.ceil(totalDur / stepSec), env = new Float32Array(steps);
-      if (!voiceBuf || !S.duckOn) { env.fill(1); return env; }
+      if (!voiceBuf || !duckOn) { env.fill(1); return env; }
       const sr = voiceBuf.sampleRate, pcm = voiceBuf.getChannelData(0), win = Math.floor(sr * stepSec), vSteps = Math.ceil(pcm.length / win);
       const speaking = new Uint8Array(vSteps);
       for (let i = 0; i < vSteps; i++) {
@@ -615,7 +1038,7 @@
         for (let j = 0; j < len; j++) s += pcm[i * win + j] ** 2;
         if (Math.sqrt(s / Math.max(1, len)) > 0.014) speaking[i] = 1;
       }
-      const vOffSteps = Math.round(getVoiceOffset() / stepSec), floorRatio = S.musicVol > 0 ? (S.duckFloor / S.musicVol) : 0;
+      const vOffSteps = Math.round(vOff / stepSec), floorRatio = musicVol > 0 ? (duckFloor / musicVol) : 0;
       let cur = 1;
       for (let i = 0; i < steps; i++) {
         const vi = i - vOffSteps; let near = false;
@@ -626,37 +1049,37 @@
       return env;
     }
 
-    function connectMixGraph(ctx, dest, offset, dur, isOffline) {
-      const nodes = [], t0 = isOffline ? 0 : ctx.currentTime, vOff = getVoiceOffset();
-      if (S.voiceBuf) {
-        const vs = ctx.createBufferSource(); vs.buffer = S.voiceBuf;
+    function connectMixGraph(ctx, dest, offset, dur, isOffline, voiceBuf = S.voiceBuf, musicBuf = S.musicBuf, vOff = getVoiceOffset(), duckOn = S.duckOn, musicVol = S.musicVol, duckFloor = S.duckFloor) {
+      const nodes = [], t0 = isOffline ? 0 : ctx.currentTime;
+      if (voiceBuf) {
+        const vs = ctx.createBufferSource(); vs.buffer = voiceBuf;
         const startAt = Math.max(0, vOff - offset), bufOff = Math.max(0, offset - vOff);
-        if (bufOff < S.voiceBuf.duration) { vs.connect(dest); vs.start(t0 + startAt, bufOff); try { vs.stop(t0 + Math.max(0.02, dur - offset)); } catch {} nodes.push(vs); }
+        if (bufOff < voiceBuf.duration) { vs.connect(dest); vs.start(t0 + startAt, bufOff); try { vs.stop(t0 + Math.max(0.02, dur - offset)); } catch {} nodes.push(vs); }
       }
-      if (S.musicBuf) {
-        const ms = ctx.createBufferSource(); ms.buffer = S.musicBuf; ms.loop = true;
+      if (musicBuf) {
+        const ms = ctx.createBufferSource(); ms.buffer = musicBuf; ms.loop = true;
         const scoop = ctx.createBiquadFilter(); scoop.type = "peaking"; scoop.frequency.value = 1800; scoop.Q.value = 1.1; scoop.gain.value = -3.5;
-        const mg = ctx.createGain(), env = buildProDuckEnvelope(S.voiceBuf, dur), st = Math.floor(offset / 0.05);
-        mg.gain.setValueAtTime(S.musicVol * (env[st] ?? 1), t0);
-        for (let k = st + 1; k < env.length; k++) mg.gain.linearRampToValueAtTime(S.musicVol * env[k], t0 + (k - st) * 0.05);
+        const mg = ctx.createGain(), env = buildProDuckEnvelope(voiceBuf, dur, vOff, duckOn, musicVol, duckFloor), st = Math.floor(offset / 0.05);
+        mg.gain.setValueAtTime(musicVol * (env[st] ?? 1), t0);
+        for (let k = st + 1; k < env.length; k++) mg.gain.linearRampToValueAtTime(musicVol * env[k], t0 + (k - st) * 0.05);
         const rem = Math.max(0, dur - offset);
-        if (rem > 1.0) { mg.gain.setValueAtTime(S.musicVol * (env[env.length - 1] ?? 1), t0 + rem - 1.0); mg.gain.linearRampToValueAtTime(0.0001, t0 + rem); }
+        if (rem > 1.0) { mg.gain.setValueAtTime(musicVol * (env[env.length - 1] ?? 1), t0 + rem - 1.0); mg.gain.linearRampToValueAtTime(0.0001, t0 + rem); }
         ms.connect(scoop); scoop.connect(mg); mg.connect(dest);
-        ms.start(t0, S.musicBuf.duration ? offset % S.musicBuf.duration : 0);
+        ms.start(t0, musicBuf.duration ? offset % musicBuf.duration : 0);
         try { ms.stop(t0 + rem); } catch {}
         nodes.push(ms);
       }
       return nodes;
     }
 
-    async function bakeAudio48k(dur) {
-      if (!S.voiceBuf && !S.musicBuf) return null;
+    async function bakeAudio48kFromSnap(dur, voiceBuf, musicBuf, vOff, duckOn, musicVol, duckFloor) {
+      if (!voiceBuf && !musicBuf) return null;
       const off = new OfflineAudioContext(1, Math.ceil(dur * 48000), 48000);
-      connectMixGraph(off, off.destination, 0, dur, true);
+      connectMixGraph(off, off.destination, 0, dur, true, voiceBuf, musicBuf, vOff, duckOn, musicVol, duckFloor);
       return await off.startRendering();
     }
 
-    // ==================== 4. PHOTOS & PRE-BAKE ====================
+    // ==================== 5. PHOTOS & SNAPSHOT PRE-BAKE ====================
     function analyzePhoto(img) {
       try {
         const w = 48, h = 48, c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -684,246 +1107,498 @@
       return { cam: idx === total - 1 ? "Hero Finale Zoom" : cp[(idx * 7 + Math.floor(Math.random() * cp.length)) % cp.length], trans: tp[(idx * 5 + Math.floor(Math.random() * tp.length)) % tp.length] };
     }
 
-    function prepareExportCache(w, h) {
-      expImgCache = new Map();
+    function buildSnapshotForJob() {
+      const dur = getTotalDur(), covD = getCoverDur(), vOff = getVoiceOffset();
+      const d = getDims(), w = d.w - (d.w % 2), h = d.h - (d.h % 2);
+      const snap = {
+        platform: S.platform, quality: S.quality, fps: S.fps, speed: S.speed,
+        w, h, br: S.quality === "1080p" ? 3200000 : 1800000,
+        totalDur: dur, covD, vOff,
+        images: S.images.map(im => ({ id: im.id, cam: im.cam, trans: im.trans, avg: im.avg ? { ...im.avg } : null, focal: im.focal ? { ...im.focal } : null })),
+        hasCustomCover: Boolean(S.coverCustomUrl && imgCache.has("__cover__")),
+        deAi: S.deAi, look: S.look, smartCrop: S.smartCrop, moving: S.moving, particles: S.particles,
+        coverDim: S.coverDim, coverSize: S.coverSize, coverColor: S.coverColor, coverTitle: S.coverTitle, coverSub: S.coverSub,
+        pngs: S.pngs.map(ov => ({ id: ov.id, x: ov.x, y: ov.y, opacity: ov.opacity, brightness: ov.brightness, scale: ov.scale, rot: ov.rot, anim: ov.anim, when: ov.when })),
+        hookText: S.hookText, hookX: S.hookX, hookY: S.hookY, hookAnim: S.hookAnim, hookColor: S.hookColor,
+        brandText: S.brandText, subsOn: S.subsOn, subsText: S.subsText,
+        selectedPngId: null
+      };
+
+      const jobImgMap = new Map(), jobPngMap = new Map();
       const maxDim = Math.max(w, h) * 1.25;
-      const bake = item => {
-        const src = imgCache.get(item.id); if (!src || !src.complete || !src.naturalWidth) return;
-        const sc = Math.min(1, maxDim / Math.max(src.naturalWidth, src.naturalHeight));
-        const cw = Math.max(2, Math.round(src.naturalWidth * sc)), ch = Math.max(2, Math.round(src.naturalHeight * sc));
+      const bakeCanvas = (src, applyFilter, item) => {
+        if (!src || (src.complete === false) || !(src.naturalWidth || src.width)) return null;
+        const sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height;
+        const sc = Math.min(1, maxDim / Math.max(sw, sh));
+        const cw = Math.max(2, Math.round(sw * sc)), ch = Math.max(2, Math.round(sh * sc));
         const c = document.createElement("canvas"); c.width = cw; c.height = ch;
         const ctx = c.getContext("2d");
-        let flt = "";
-        if (S.deAi) {
-          const lum = item.avg ? (item.avg.r * 0.299 + item.avg.g * 0.587 + item.avg.b * 0.114) / 255 : 0.5;
-          flt = `contrast(1.06) saturate(0.93) brightness(${(1 + (0.52 - lum) * 0.15).toFixed(3)}) sepia(0.04)`;
+        if (applyFilter) {
+          let flt = "";
+          if (snap.deAi) {
+            const lum = item?.avg ? (item.avg.r * 0.299 + item.avg.g * 0.587 + item.avg.b * 0.114) / 255 : 0.5;
+            flt = `contrast(1.06) saturate(0.93) brightness(${(1 + (0.52 - lum) * 0.15).toFixed(3)}) sepia(0.04)`;
+          }
+          if (snap.look === "tiktok") flt += " brightness(1.07) saturate(1.22) contrast(1.08)";
+          else if (snap.look === "cinema") flt += " contrast(1.14) saturate(1.08) sepia(0.15) brightness(0.97)";
+          else if (snap.look === "dramatic") flt += " contrast(1.24) brightness(0.88) saturate(0.85)";
+          if (flt) ctx.filter = flt.trim();
         }
-        if (S.look === "tiktok") flt += " brightness(1.07) saturate(1.22) contrast(1.08)";
-        else if (S.look === "cinema") flt += " contrast(1.14) saturate(1.08) sepia(0.15) brightness(0.97)";
-        else if (S.look === "dramatic") flt += " contrast(1.24) brightness(0.88) saturate(0.85)";
-        if (flt) ctx.filter = flt.trim();
         ctx.drawImage(src, 0, 0, cw, ch); ctx.filter = "none";
-        expImgCache.set(item.id, c);
+        return c;
       };
-      S.images.forEach(bake);
-      if (S.coverCustomUrl && imgCache.has("__cover__")) expImgCache.set("__cover__", imgCache.get("__cover__"));
+
+      S.images.forEach(item => {
+        const c = bakeCanvas(imgCache.get(item.id), true, item);
+        if (c) jobImgMap.set(item.id, c);
+      });
+      if (snap.hasCustomCover) {
+        const c = bakeCanvas(imgCache.get("__cover__"), false, null);
+        if (c) jobImgMap.set("__cover__", c);
+      }
+      S.pngs.forEach(ov => {
+        const src = pngCache.get(ov.id);
+        if (src && src.complete && src.naturalWidth) {
+          const c = document.createElement("canvas");
+          c.width = src.naturalWidth; c.height = src.naturalHeight;
+          c.getContext("2d").drawImage(src, 0, 0);
+          jobPngMap.set(ov.id, c);
+        }
+      });
+
+      return {
+        snap, jobImgMap, jobPngMap,
+        voiceBuf: S.voiceBuf, musicBuf: S.musicBuf,
+        duckOn: S.duckOn, musicVol: S.musicVol, duckFloor: S.duckFloor
+      };
     }
 
-    // ==================== 5. CANVAS RENDERER ====================
-    function drawSinglePhoto(ctx, item, p, t, w, h, alphaOverride, isExport) {
-      const img = (isExport ? expImgCache.get(item.id) : null) || imgCache.get(item.id); if (!img) return;
-      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height; if (!iw || !ih) return;
-      const m = item.cam || "Dolly Zoom In", ep = ease(p), base = Math.max(w / iw, h / ih);
-      let sc = base, dx = 0, dy = 0, rot = 0, blur = 0, flare = 0, bars = false;
-      if (S.moving) { sc *= 1 + 0.02 * Math.sin(t * 1.3); dx += Math.sin(t * 0.9) * w * 0.007; dy += Math.cos(t * 1.1) * h * 0.005; }
-      let fx = 0, fy = 0;
-      if (S.smartCrop && item.focal) { fx = (0.5 - item.focal.x) * Math.max(0, (iw * base - w) / 2) * 1.3; fy = (0.5 - item.focal.y) * Math.max(0, (ih * base - h) / 2) * 1.3; }
-      const rx = Math.max(w * 0.08, (iw * base * 1.18 - w) * 0.35), ry = Math.max(h * 0.05, (ih * base * 1.18 - h) * 0.35);
+    // ==================== 6. BACKGROUND WORKER + ISOLATED FALLBACK EXPORT QUEUE ====================
+    function createExportWorkerBlobUrl() {
+      const code = `
+        "use strict";
+        const MP4 = (${createMP4Factory.toString()})();
+        const renderFramePure = (${createPureRenderer.toString()})();
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
 
-      if (m.includes("Dolly Zoom In") || m.includes("Push") || m.includes("Slow Mo") || m.includes("Hero Finale")) sc *= 1 + 0.20 * ep;
-      else if (m.includes("Dolly Zoom Out") || m.includes("Pull")) sc *= 1.22 - 0.20 * ep;
-      else if (m.includes("Ken Burns Kushoto")) { sc *= 1.16; dx -= rx * (1 - ep); dy -= ry * 0.35 * (1 - ep); }
-      else if (m.includes("Ken Burns Kulia")) { sc *= 1.16; dx += rx * (1 - ep); dy -= ry * 0.35 * (1 - ep); }
-      else if (m.includes("Ken Burns Juu")) { sc *= 1.16; dy -= ry * (1 - ep); }
-      else if (m.includes("Ken Burns Chini")) { sc *= 1.16; dy += ry * (1 - ep); }
-      else if (m.includes("Pan Kushoto")) { sc *= 1.18; dx += rx * (1 - ep); }
-      else if (m.includes("Pan Kulia")) { sc *= 1.18; dx -= rx * (1 - ep); }
-      else if (m.includes("Pan Juu")) { sc *= 1.18; dy += ry * (1 - ep); }
-      else if (m.includes("Pan Chini")) { sc *= 1.18; dy -= ry * (1 - ep); }
-      else if (m.includes("2.5D Moving") || m.includes("Dreamy") || m.includes("Breeze")) { sc *= 1.13 + 0.04 * Math.sin(ep * Math.PI); dx += Math.sin(ep * Math.PI * 2) * w * 0.025; dy += Math.cos(ep * Math.PI * 2) * h * 0.015; }
-      else if (m.includes("Breathing")) { sc *= 1.07 + 0.07 * Math.sin(ep * Math.PI); rot = Math.sin(ep * Math.PI * 2) * 0.016; }
-      else if (m.includes("Orbit")) { sc *= 1.16; dx += Math.cos(ep * Math.PI * 2) * w * 0.02; dy += Math.sin(ep * Math.PI * 2) * h * 0.015; }
-      else if (m.includes("Horizon") || m.includes("Levitate")) { sc *= 1.12; dy -= Math.sin(ep * Math.PI) * h * 0.03; }
-      else if (m.includes("Diagonal Glide NE")) { sc *= 1.18; dx -= rx * 0.6 * (1 - ep); dy += ry * 0.5 * (1 - ep); }
-      else if (m.includes("Diagonal Glide NW")) { sc *= 1.18; dx += rx * 0.6 * (1 - ep); dy += ry * 0.5 * (1 - ep); }
-      else if (m.includes("Diagonal Glide SE")) { sc *= 1.18; dx -= rx * 0.6 * (1 - ep); dy -= ry * 0.5 * (1 - ep); }
-      else if (m.includes("Diagonal Glide SW")) { sc *= 1.18; dx += rx * 0.6 * (1 - ep); dy -= ry * 0.5 * (1 - ep); }
-      else if (m.includes("Corner Push")) { sc *= 1.08 + 0.14 * ep; dx += (m.includes("-L") ? 1 : -1) * w * 0.03 * ep; dy += (m.includes("Top") ? 1 : -1) * h * 0.03 * ep; }
-      else if (m.includes("Pendulum")) { sc *= 1.13; rot = Math.sin(ep * Math.PI * 2) * 0.035; }
-      else if (m.includes("Wave")) { sc *= 1.12; dx += Math.sin(ep * Math.PI * 3) * w * 0.022; }
-      else if (m.includes("Pulse")) sc *= 1 + 0.06 * Math.sin(ep * Math.PI * 4);
-      else if (m.includes("Handheld") || m.includes("Quake")) { sc *= 1.08; dx += Math.sin(t * 9) * 4; dy += Math.cos(t * 7) * 4; }
-      else if (m.includes("Focus") && !isExport) { sc *= 1.08 + 0.06 * ep; blur = m.includes("Out") ? ep * 6 : (1 - ep) * 7; }
-      else if (m.includes("Slide Kushoto")) dx -= w * 0.16 * (1 - ep);
-      else if (m.includes("Slide Kulia")) dx += w * 0.16 * (1 - ep);
-      else if (m.includes("Slide Juu")) dy -= h * 0.14 * (1 - ep);
-      else if (m.includes("Slide Chini")) dy += h * 0.14 * (1 - ep);
-      else if (m.includes("Rotate Drift R")) { sc *= 1.16; rot = ep * 0.045; }
-      else if (m.includes("Rotate Drift L")) { sc *= 1.16; rot = -ep * 0.045; }
-      else if (m.includes("Rotate + Zoom")) { sc *= 1.05 + 0.16 * ep; rot = ep * 0.06; }
-      else if (m.includes("3D Tilt")) sc *= 1.1 - 0.14 * Math.abs(Math.sin(ep * Math.PI));
-      else if (m.includes("Spring") || m.includes("Elastic")) sc *= 0.92 + 0.12 * easeOutBack(p);
-      else if (m.includes("Bounce")) dy -= Math.abs(Math.sin(ep * Math.PI * 3)) * h * 0.025;
-      else if (m.includes("Zoom Bounce")) sc *= 1 + 0.12 * Math.sin(ep * Math.PI * 3) * (1 - ep);
-      else if (m.includes("Whip Push")) sc *= 1 + 0.28 * (p * p);
-      else if (m.includes("Flare") || m.includes("Sweep")) { sc *= 1 + 0.14 * ep; flare = Math.sin(ep * Math.PI); }
-      if (m.includes("Cinematic Bars")) bars = true;
+        let cancelled = false;
+        self.onmessage = async (e) => {
+          const msg = e.data;
+          if (msg.cmd === "cancel") { cancelled = true; return; }
+          if (msg.cmd !== "start") return;
 
-      const dw = iw * sc, dh = ih * sc;
-      ctx.save(); ctx.globalAlpha = clamp01(alphaOverride); ctx.translate(w / 2 + dx + fx, h / 2 + dy + fy); ctx.rotate(rot);
-      if (!isExport) {
-        let flt = "";
-        if (S.deAi) {
-          const lum = item.avg ? (item.avg.r * 0.299 + item.avg.g * 0.587 + item.avg.b * 0.114) / 255 : 0.5;
-          flt = `contrast(1.06) saturate(0.93) brightness(${(1 + (0.52 - lum) * 0.15).toFixed(3)}) sepia(0.04)`;
-        }
-        if (S.look === "tiktok") flt += " brightness(1.07) saturate(1.22) contrast(1.08)";
-        else if (S.look === "cinema") flt += " contrast(1.14) saturate(1.08) sepia(0.15) brightness(0.97)";
-        else if (S.look === "dramatic") flt += " contrast(1.24) brightness(0.88) saturate(0.85)";
-        if (blur > 0.2) flt += ` blur(${blur.toFixed(1)}px)`;
-        if (flt) ctx.filter = flt.trim();
-      }
-      ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
-      if (!isExport) ctx.filter = "none";
-      ctx.restore();
-      if (flare > 0.01) { ctx.save(); ctx.globalAlpha = flare * 0.28; const g = ctx.createRadialGradient(w * ep, h * 0.25, 10, w * ep, h * 0.25, w * 0.7); g.addColorStop(0, "rgba(255,215,130,1)"); g.addColorStop(1, "rgba(255,160,60,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); ctx.restore(); }
-      if (bars) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h * 0.07); ctx.fillRect(0, h * 0.93, w, h * 0.07); }
+          const { snap, imgEntries, pngEntries, pcm, hwMode } = msg;
+          const imgMap = new Map(imgEntries);
+          const pngMap = new Map(pngEntries);
+          const cleanupBitmaps = () => {
+            for (const b of imgMap.values()) try { b.close(); } catch {}
+            for (const b of pngMap.values()) try { b.close(); } catch {}
+          };
+
+          try {
+            if (typeof OffscreenCanvas === "undefined" || typeof VideoEncoder === "undefined") {
+              throw new Error("Worker WebCodecs haipatikani");
+            }
+            const { w, h, fps, br, totalDur } = snap;
+            let codec = null;
+            for (const c of ["avc1.42002a", "avc1.42001f", "avc1.4d002a", "avc1.42E01E"]) {
+              try {
+                const sup = await VideoEncoder.isConfigSupported({ codec:c, width:w, height:h, bitrate:br, framerate:fps, hardwareAcceleration:hwMode, avc:{ format:"avc" } });
+                if (sup.supported) { codec = c; break; }
+              } catch {}
+            }
+            if (!codec) throw new Error("H.264 haipo kwa Worker (" + hwMode + ")");
+
+            let aacOk = false;
+            if (pcm && typeof AudioEncoder !== "undefined") {
+              try { aacOk = (await AudioEncoder.isConfigSupported({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 })).supported; } catch {}
+            }
+
+            const canvas = new OffscreenCanvas(w, h);
+            const ctx = canvas.getContext("2d", { alpha:false });
+            const muxer = MP4(w, h, fps);
+            let encErr = null;
+            const vEnc = new VideoEncoder({ output:(ch,mt) => muxer.addVideo(ch,mt), error:err => { encErr = err || new Error("VideoEncoder error"); } });
+            vEnc.configure({ codec, width:w, height:h, bitrate:br, framerate:fps, hardwareAcceleration:hwMode, avc:{ format:"avc" } });
+
+            let aEnc = null;
+            if (aacOk && pcm) {
+              aEnc = new AudioEncoder({ output:(ch,mt) => muxer.addAudio(ch,mt), error:err => { encErr = err || new Error("AudioEncoder error"); } });
+              aEnc.configure({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 });
+            }
+
+            const totFrames = Math.max(1, Math.round(totalDur * fps));
+            for (let i = 0; i < totFrames; i++) {
+              if (cancelled) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Imeghairiwa."); }
+              if (encErr) { try { vEnc.close(); aEnc?.close(); } catch {} throw encErr; }
+
+              let waited = 0;
+              while (vEnc.encodeQueueSize > 2 && !encErr && !cancelled) {
+                await sleep(8); waited += 8;
+                if (waited > 3500) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Worker encoder timeout"); }
+              }
+              if (encErr) { try { vEnc.close(); aEnc?.close(); } catch {} throw encErr; }
+
+              const t = Math.min(totalDur - 0.001, i / fps);
+              renderFramePure(ctx, t, w, h, true, snap, imgMap, pngMap);
+              const vf = new VideoFrame(canvas, { timestamp:Math.round((i / fps) * 1e6), duration:Math.round(1e6 / fps) });
+              vEnc.encode(vf, { keyFrame: i % (fps * 2) === 0 });
+              vf.close();
+
+              if (i % 4 === 0 || i === totFrames - 1) {
+                self.postMessage({ type:"progress", pct: 12 + Math.round(((i + 1) / totFrames) * 78), step: "Worker MP4: Frame " + (i + 1) + "/" + totFrames });
+              }
+            }
+
+            self.postMessage({ type:"progress", pct:92, step:"Inafunga sauti & MP4..." });
+            if (aEnc && pcm) {
+              const targetSamples = Math.ceil(totalDur * 48000);
+              const totalPad = Math.ceil(targetSamples / 1024) * 1024;
+              for (let off = 0; off < totalPad; off += 1024) {
+                const frame = new Float32Array(1024);
+                const avail = Math.max(0, Math.min(1024, pcm.length - off));
+                if (avail > 0) frame.set(pcm.subarray(off, off + avail), 0);
+                const ad = new AudioData({ format:"f32-planar", sampleRate:48000, numberOfFrames:1024, numberOfChannels:1, timestamp:Math.round((off / 48000) * 1e6), data:frame });
+                aEnc.encode(ad); ad.close();
+              }
+              await withTimeout(aEnc.flush(), 6000, "Audio flush timeout");
+              aEnc.close();
+            }
+
+            await withTimeout(vEnc.flush(), 8000, "Video flush timeout");
+            vEnc.close();
+            const blob = muxer.finalize(totalDur);
+            cleanupBitmaps();
+            self.postMessage({ type:"done", blob });
+          } catch (err) {
+            cleanupBitmaps();
+            self.postMessage({ type:"error", message: err?.message || "Worker error" });
+          }
+        };
+      `;
+      return URL.createObjectURL(new Blob([code], { type:"application/javascript" }));
     }
 
-    function drawWithTransition(ctx, prevItem, curItem, u, curProg, t, w, h, isExport) {
-      const tr = curItem.trans || "Crossfade Laini", e = ease(u);
-      drawSinglePhoto(ctx, prevItem, 1, t, w, h, 1, isExport);
-      ctx.save();
-      if (tr === "Crossfade Laini" || tr === "Blur Dissolve" || tr === "Ripple Soft") drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport);
-      else if (tr === "Cross-Zoom In" || tr === "Zoom Blur Cut") { ctx.translate(w/2,h/2); ctx.scale(.85+.15*e,.85+.15*e); ctx.translate(-w/2,-h/2); drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport); }
-      else if (tr === "Cross-Zoom Out") { ctx.translate(w/2,h/2); ctx.scale(1.25-.25*e,1.25-.25*e); ctx.translate(-w/2,-h/2); drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport); }
-      else if (tr.includes("Whip") || tr.includes("Push") || tr.includes("Roll")) {
-        const dx = tr.includes("Kushoto") ? w*(1-e) : tr.includes("Kulia") ? -w*(1-e) : 0, dy = tr.includes("Juu") || tr.includes("Roll") ? h*(1-e) : tr.includes("Chini") ? -h*(1-e) : 0;
-        ctx.translate(dx, dy); drawSinglePhoto(ctx, curItem, curProg, t, w, h, 1, isExport);
-      } else if (tr === "Circle Iris") { ctx.beginPath(); ctx.arc(w/2,h/2,Math.max(w,h)*.8*e,0,Math.PI*2); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
-      else if (tr === "Diamond Iris") { const r=Math.max(w,h)*.9*e; ctx.beginPath(); ctx.moveTo(w/2,h/2-r); ctx.lineTo(w/2+r,h/2); ctx.lineTo(w/2,h/2+r); ctx.lineTo(w/2-r,h/2); ctx.closePath(); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
-      else if (tr === "Star Iris") { const r=Math.max(w,h)*.85*e; ctx.beginPath(); for(let k=0;k<10;k++){const rr=k%2===0?r:r*.42,ang=-Math.PI/2+k*Math.PI/5; k===0?ctx.moveTo(w/2+Math.cos(ang)*rr,h/2+Math.sin(ang)*rr):ctx.lineTo(w/2+Math.cos(ang)*rr,h/2+Math.sin(ang)*rr);} ctx.closePath(); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
-      else if (tr === "Split Wima" || tr === "Curtain Open") { ctx.beginPath(); ctx.rect(w/2-(w/2)*e,0,w*e,h); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
-      else if (tr === "Split Mlalo") { ctx.beginPath(); ctx.rect(0,h/2-(h/2)*e,w,h*e); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
-      else if (tr === "Diagonal Wipe" || tr === "Clock Wipe") { ctx.beginPath(); ctx.rect(0,0,w*e,h*Math.min(1,e*1.3)); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
-      else if (tr === "Venetian Blinds") { ctx.beginPath(); for(let s=0;s<6;s++) ctx.rect(0,(s*h)/6,w,(h/6)*e); ctx.clip(); drawSinglePhoto(ctx,curItem,curProg,t,w,h,1,isExport); }
-      else if (tr.includes("Spin")) { ctx.translate(w/2,h/2); ctx.rotate((1-e)*(tr.includes("R")?.6:-.6)); ctx.scale(.7+.3*e,.7+.3*e); ctx.translate(-w/2,-h/2); drawSinglePhoto(ctx,curItem,curProg,t,w,h,e,isExport); }
-      else if (tr === "Glitch Cut") { ctx.translate((hash(Math.floor(u*18))-.5)*28*(1-e),0); drawSinglePhoto(ctx,curItem,curProg,t,w,h,e,isExport); }
-      else drawSinglePhoto(ctx, curItem, curProg, t, w, h, e, isExport);
-      ctx.restore();
-      if (tr === "Light Burn Flash" || tr === "Camera White Flash") { ctx.fillStyle = tr.includes("Light") ? `rgba(255,210,120,${Math.sin(u*Math.PI)*.65})` : `rgba(255,255,255,${Math.sin(u*Math.PI)*.75})`; ctx.fillRect(0,0,w,h); }
-      else if (tr === "Dark Dip") { ctx.fillStyle = `rgba(0,0,0,${Math.sin(u*Math.PI)*.85})`; ctx.fillRect(0,0,w,h); }
+    async function runJobInWorker(job, snap, jobImgMap, jobPngMap, baked, hwMode) {
+      if (typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined" || typeof createImageBitmap === "undefined" || typeof VideoEncoder === "undefined") {
+        throw new Error("Worker/OffscreenCanvas haipatikani");
+      }
+      const imgEntries = [], pngEntries = [], transfers = [];
+      for (const [k, c] of jobImgMap.entries()) {
+        const bmp = await createImageBitmap(c);
+        imgEntries.push([k, bmp]); transfers.push(bmp);
+      }
+      for (const [k, c] of jobPngMap.entries()) {
+        const bmp = await createImageBitmap(c);
+        pngEntries.push([k, bmp]); transfers.push(bmp);
+      }
+      let pcmCopy = null;
+      if (baked) {
+        pcmCopy = new Float32Array(baked.getChannelData(0));
+        transfers.push(pcmCopy.buffer);
+      }
+
+      const workerUrl = createExportWorkerBlobUrl();
+      return await new Promise((resolve, reject) => {
+        const w = new Worker(workerUrl);
+        job.worker = w;
+        const finish = (fn, arg) => {
+          job.worker = null;
+          try { w.terminate(); } catch {}
+          URL.revokeObjectURL(workerUrl);
+          fn(arg);
+        };
+        w.onmessage = ev => {
+          const d = ev.data;
+          if (d.type === "progress") {
+            job.pct = d.pct; job.step = d.step; renderJobsUI();
+          } else if (d.type === "done") {
+            finish(resolve, d.blob);
+          } else if (d.type === "error") {
+            finish(reject, new Error(d.message));
+          }
+        };
+        w.onerror = err => finish(reject, new Error(err?.message || "Worker failed"));
+        w.postMessage({ cmd:"start", snap, imgEntries, pngEntries, pcm: pcmCopy, hwMode }, transfers);
+      });
     }
 
-    function renderFrame(ctx, t, w, h, isExport = false) {
-      ctx.save(); ctx.fillStyle = "#05080f"; ctx.fillRect(0, 0, w, h);
-      const covD = getCoverDur(), totalDur = getTotalDur(), inCover = covD > 0 && t < covD;
+    async function runJobMainThreadWebCodecs(job, snap, jobImgMap, jobPngMap, baked, hwMode) {
+      const { w, h, fps, br, totalDur } = snap;
+      let codec = null;
+      for (const c of ["avc1.42002a", "avc1.42001f", "avc1.4d002a", "avc1.42E01E"]) {
+        try {
+          const sup = await VideoEncoder.isConfigSupported({ codec:c, width:w, height:h, bitrate:br, framerate:fps, hardwareAcceleration:hwMode, avc:{ format:"avc" } });
+          if (sup.supported) { codec = c; break; }
+        } catch {}
+      }
+      if (!codec) throw new Error("H.264 haipo (" + hwMode + ")");
 
-      if (!S.images.length && !S.coverCustomUrl) {
-        ctx.fillStyle = "#e2e8f0"; ctx.textAlign = "center"; ctx.font = `800 ${Math.round(w * 0.048)}px sans-serif`;
-        ctx.fillText("Weka Picha 5–6 au Cover", w / 2, h / 2 - 12);
-        ctx.fillStyle = "#94a3b8"; ctx.font = `400 ${Math.round(w * 0.028)}px sans-serif`;
-        ctx.fillText("100% Offline • Mwisho wa Voice = Mwisho wa Video", w / 2, h / 2 + 24);
-        ctx.restore(); return;
+      let aacOk = false;
+      if (baked && typeof AudioEncoder !== "undefined") {
+        try { aacOk = (await AudioEncoder.isConfigSupported({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 })).supported; } catch {}
       }
 
-      if (inCover) {
-        const covKey = S.coverCustomUrl ? "__cover__" : S.images[0]?.id;
-        const covImg = (isExport ? expImgCache.get(covKey) : null) || imgCache.get(covKey);
-        if (covImg) {
-          const cw = covImg.naturalWidth || covImg.width, ch = covImg.naturalHeight || covImg.height;
-          if (cw && ch) { const base = Math.max(w / cw, h / ch) * (1 + 0.06 * ease(t / covD)); ctx.drawImage(covImg, (w - cw * base) / 2, (h - ch * base) / 2, cw * base, ch * base); }
+      const expC = document.createElement("canvas"); expC.width = w; expC.height = h;
+      const expCtx = expC.getContext("2d", { alpha:false, desynchronized:true });
+      const muxer = MP4(w, h, fps);
+      let encErr = null;
+      const vEnc = new VideoEncoder({ output:(ch,mt) => muxer.addVideo(ch,mt), error:e => { encErr = e || new Error("VideoEncoder error"); } });
+      vEnc.configure({ codec, width:w, height:h, bitrate:br, framerate:fps, hardwareAcceleration:hwMode, avc:{ format:"avc" } });
+
+      let aEnc = null;
+      if (aacOk && baked) {
+        aEnc = new AudioEncoder({ output:(ch,mt) => muxer.addAudio(ch,mt), error:e => { encErr = e || new Error("AudioEncoder error"); } });
+        aEnc.configure({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 });
+      }
+
+      const totFrames = Math.max(1, Math.round(totalDur * fps));
+      for (let i = 0; i < totFrames; i++) {
+        if (job.cancel) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Imeghairiwa."); }
+        if (encErr) { try { vEnc.close(); aEnc?.close(); } catch {} throw encErr; }
+        let waited = 0;
+        while (vEnc.encodeQueueSize > 2 && !encErr && !job.cancel) {
+          await sleep(10); waited += 10;
+          if (waited > 3000) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Encoder timeout"); }
         }
-        ctx.fillStyle = `rgba(0,0,0,${S.coverDim / 100})`; ctx.fillRect(0, 0, w, h);
-        const g = ctx.createLinearGradient(0, h * 0.35, 0, h * 0.85); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.75)");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-        const p = easeOutBack(Math.min(1, t / 0.45));
-        ctx.save(); ctx.translate(w / 2, h * 0.50); ctx.scale(p, p); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        if (S.coverSub.trim()) {
-          const sfs = Math.round(w * 0.036); ctx.font = `900 ${sfs}px sans-serif`; const sbw = ctx.measureText(S.coverSub.trim()).width + 26;
-          ctx.fillStyle = "#ef4444"; ctx.fillRect(-sbw / 2, -h * 0.11 - sfs * 0.65, sbw, sfs * 1.3);
-          ctx.fillStyle = "#fff"; ctx.fillText(S.coverSub.trim(), 0, -h * 0.11);
+        const t = Math.min(totalDur - 0.001, i / fps);
+        renderFramePure(expCtx, t, w, h, true, snap, jobImgMap, jobPngMap);
+        const vf = new VideoFrame(expC, { timestamp:Math.round((i / fps) * 1e6), duration:Math.round(1e6 / fps) });
+        vEnc.encode(vf, { keyFrame: i % (fps * 2) === 0 });
+        vf.close();
+
+        job.pct = 12 + Math.round(((i + 1) / totFrames) * 78);
+        job.step = `Main MP4: Frame ${i + 1}/${totFrames}`;
+        if (i % 4 === 0) renderJobsUI();
+        // Mruhusu user aendelee kurekodi / kutumia UI bila kukwama
+        await sleep(S.recording ? 4 : 0);
+      }
+
+      job.step = "Inafunga sauti & MP4..."; job.pct = 92; renderJobsUI();
+      if (aEnc && baked) {
+        const pcm = baked.getChannelData(0), targetSamples = Math.ceil(totalDur * 48000), totalPad = Math.ceil(targetSamples / 1024) * 1024;
+        for (let off = 0; off < totalPad; off += 1024) {
+          const frame = new Float32Array(1024);
+          const avail = Math.max(0, Math.min(1024, pcm.length - off));
+          if (avail > 0) frame.set(pcm.subarray(off, off + avail), 0);
+          const ad = new AudioData({ format:"f32-planar", sampleRate:48000, numberOfFrames:1024, numberOfChannels:1, timestamp:Math.round((off / 48000) * 1e6), data:frame });
+          aEnc.encode(ad); ad.close();
         }
-        if (S.coverTitle.trim()) {
-          const cfs = S.coverSize * (w / 720); ctx.font = `900 ${cfs}px Impact,'Arial Black',sans-serif`;
-          const lines = []; let cur = "";
-          for (const wd of S.coverTitle.trim().split(" ")) { const test = cur ? cur + " " + wd : wd; if (ctx.measureText(test).width > w * 0.86 && cur) { lines.push(cur); cur = wd; } else cur = test; }
-          if (cur) lines.push(cur);
-          lines.forEach((ln, idx) => { const ly = idx * cfs * 1.15; ctx.lineWidth = Math.max(4, cfs * 0.12); ctx.strokeStyle = "#000"; ctx.strokeText(ln, 0, ly); ctx.fillStyle = S.coverColor; ctx.fillText(ln, 0, ly); });
+        await withTimeout(aEnc.flush(), 6000, "Audio flush timeout");
+        aEnc.close();
+      }
+      await withTimeout(vEnc.flush(), 8000, "Video flush timeout");
+      vEnc.close();
+      return muxer.finalize(totalDur);
+    }
+
+    async function runJobFallbackRecorder(job, snap, jobImgMap, jobPngMap, baked) {
+      const { w, h, fps, br, totalDur } = snap;
+      const expC = document.createElement("canvas"); expC.width = w; expC.height = h;
+      const expCtx = expC.getContext("2d", { alpha:false, desynchronized:true });
+      const stream = expC.captureStream(fps);
+      let pCtx = null, aSrc = null;
+      if (baked) {
+        pCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate:48000 });
+        await pCtx.resume();
+        const dest = pCtx.createMediaStreamDestination();
+        aSrc = pCtx.createBufferSource(); aSrc.buffer = baked; aSrc.connect(dest);
+        dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+      }
+      let mime = "video/webm";
+      for (const c of ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"]) {
+        if (MediaRecorder.isTypeSupported(c)) { mime = c; break; }
+      }
+      const rec = new MediaRecorder(stream, { mimeType:mime, videoBitsPerSecond:br, audioBitsPerSecond:128000 });
+      const chunks = []; rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      const done = new Promise(res => { rec.onstop = () => res(new Blob(chunks, { type:mime })); });
+      renderFramePure(expCtx, 0, w, h, true, snap, jobImgMap, jobPngMap);
+      rec.start(250); if (aSrc) aSrc.start(0);
+      const w0 = performance.now();
+      while (true) {
+        if (job.cancel) { try { rec.stop(); aSrc?.stop(); await pCtx?.close(); } catch {} throw new Error("Imeghairiwa."); }
+        const el = (performance.now() - w0) / 1000; if (el >= totalDur) break;
+        renderFramePure(expCtx, el, w, h, true, snap, jobImgMap, jobPngMap);
+        job.pct = 12 + Math.round((el / totalDur) * 80);
+        job.step = `Synced Fallback (${el.toFixed(1)}s/${totalDur.toFixed(1)}s)`;
+        renderJobsUI();
+        await sleep(1000 / fps);
+      }
+      try { if (rec.state !== "inactive") rec.stop(); aSrc?.stop(); await pCtx?.close(); } catch {}
+      const blob = await done;
+      return { blob, ext: mime.includes("webm") ? "webm" : "mp4" };
+    }
+
+    function renderJobsUI() {
+      const card = $("jobsCard"), list = $("jobsList"), badge = $("bgJobBadge");
+      if (!exportJobs.length) { card.classList.add("hidden"); badge.classList.add("hidden"); return; }
+      card.classList.remove("hidden");
+      const active = exportJobs.find(j => j.status === "running");
+      const queuedCnt = exportJobs.filter(j => j.status === "queued").length;
+      if (active) {
+        badge.classList.remove("hidden");
+        badge.textContent = `⚙ ${active.title}: ${active.pct}%${queuedCnt ? ` (+${queuedCnt} foleni)` : ""} — Endelea kurekodi!`;
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      list.innerHTML = "";
+      exportJobs.slice().reverse().forEach(job => {
+        const el = document.createElement("div");
+        el.className = `job-item ${job.status === "done" ? "done" : job.status === "err" ? "err" : ""}`;
+        const statusTxt = job.status === "queued" ? "⏳ Kwenye Foleni..." : job.status === "running" ? `⚡ ${job.step} (${job.pct}%)` : job.status === "done" ? `✓ Tayari • ${job.meta}` : `✕ ${job.errMsg || "Imeghairiwa"}`;
+        el.innerHTML = `
+          <div class="row" style="justify-content:space-between">
+            <strong style="font-size:12.5px;color:${job.status==="done"?"#6ee7b7":job.status==="err"?"#fca5a5":"#93c5fd"}">${job.title}</strong>
+            <span style="font-size:11px;color:var(--muted)">${statusTxt}</span>
+          </div>
+        `;
+        if (job.status === "running" || job.status === "queued") {
+          const pr = document.createElement("div"); pr.className = "prog"; pr.innerHTML = `<div style="width:${job.pct}%"></div>`;
+          el.appendChild(pr);
+          const br = document.createElement("div"); br.className = "row"; br.style.marginTop = "7px";
+          const cb = document.createElement("button"); cb.className = "btn btn-red btn-sm"; cb.textContent = "Ghairi Kazi Hii";
+          cb.onclick = () => {
+            job.cancel = true;
+            if (job.worker) { try { job.worker.postMessage({ cmd:"cancel" }); job.worker.terminate(); } catch {} job.worker = null; }
+            if (job.status === "queued") { job.status = "err"; job.errMsg = "Imeghairiwa"; renderJobsUI(); }
+          };
+          br.appendChild(cb); el.appendChild(br);
+        } else if (job.status === "done") {
+          const vid = document.createElement("video"); vid.controls = true; vid.playsInline = true; vid.src = job.url;
+          vid.style.cssText = "width:100%;max-height:240px;background:#000;border-radius:10px;margin-top:8px";
+          el.appendChild(vid);
+          const br = document.createElement("div"); br.className = "row"; br.style.marginTop = "8px";
+          const dl = document.createElement("a"); dl.className = "btn btn-green btn-sm"; dl.style.flex = "1"; dl.href = job.url; dl.download = job.fname; dl.textContent = "⬇ PAKUA VIDEO";
+          const op = document.createElement("a"); op.className = "btn btn-sm"; op.href = job.url; op.target = "_blank"; op.rel = "noopener"; op.textContent = "↗ Fungua";
+          const rm = document.createElement("button"); rm.className = "btn btn-sm"; rm.textContent = "✕";
+          rm.onclick = () => { try { URL.revokeObjectURL(job.url); } catch {} const ix = exportJobs.indexOf(job); if (ix > -1) exportJobs.splice(ix, 1); renderJobsUI(); };
+          br.append(dl, op, rm); el.appendChild(br);
+        } else {
+          const rm = document.createElement("button"); rm.className = "btn btn-sm"; rm.style.marginTop = "6px"; rm.textContent = "Ondoa";
+          rm.onclick = () => { const ix = exportJobs.indexOf(job); if (ix > -1) exportJobs.splice(ix, 1); renderJobsUI(); };
+          el.appendChild(rm);
         }
-        ctx.restore();
-      } else if (S.images.length) {
-        const bodyDur = Math.max(0.4, totalDur - covD), bt = t - covD, clipDur = bodyDur / S.images.length;
-        const idx = Math.min(S.images.length - 1, Math.floor(bt / clipDur));
-        const localT = bt - idx * clipDur, prog = clamp01(localT / clipDur), trDur = Math.min(0.45, clipDur * 0.28);
-        if (idx > 0 && localT < trDur) drawWithTransition(ctx, S.images[idx - 1], S.images[idx], localT / trDur, prog, t, w, h, isExport);
-        else drawSinglePhoto(ctx, S.images[idx], prog, t, w, h, 1, isExport);
-        if (!isExport) $("hudMotion").textContent = `${S.images[idx].cam} • ${S.images[idx].trans}`;
-      }
+        list.appendChild(el);
+      });
+    }
 
-      if (S.particles && !inCover) {
-        ctx.save();
-        const lx = w * (0.2 + 0.6 * Math.sin(t * 0.4)), lg = ctx.createRadialGradient(lx, h * 0.15, 8, lx, h * 0.15, w * 0.65);
-        lg.addColorStop(0, "rgba(251,191,36,0.14)"); lg.addColorStop(1, "rgba(251,191,36,0)");
-        ctx.fillStyle = lg; ctx.fillRect(0, 0, w, h);
-        for (let i = 0; i < 16; i++) {
-          const px = ((hash(i * 11) + t * 0.03 * (0.5 + hash(i))) % 1) * w, py = ((hash(i * 17) - t * 0.04 * (0.5 + hash(i + 5)) + 10) % 1) * h;
-          ctx.fillStyle = `rgba(255,255,255,${0.08 + hash(i * 3) * 0.16})`; ctx.beginPath(); ctx.arc(px, py, 1.5 + hash(i * 9) * 2, 0, Math.PI * 2); ctx.fill();
+    async function processExportQueue() {
+      if (workerRunning) return;
+      workerRunning = true;
+      let wakeLock = null;
+      try { wakeLock = await navigator.wakeLock?.request?.("screen"); } catch {}
+
+      try {
+        while (true) {
+          const job = exportJobs.find(j => j.status === "queued" && !j.cancel);
+          if (!job) break;
+          job.status = "running"; job.pct = 5; job.step = "Inachakata sauti (48kHz)..."; renderJobsUI();
+
+          try {
+            const { snap, jobImgMap, jobPngMap, voiceBuf, musicBuf, duckOn, musicVol, duckFloor } = job.payload;
+            const baked = await bakeAudio48kFromSnap(snap.totalDur, voiceBuf, musicBuf, snap.vOff, duckOn, musicVol, duckFloor);
+            if (job.cancel) throw new Error("Imeghairiwa.");
+
+            let outBlob = null, ext = "mp4";
+            if (snap.speed === "turbo" && typeof VideoEncoder !== "undefined") {
+              for (const hw of ["no-preference", "prefer-software"]) {
+                if (job.cancel) throw new Error("Imeghairiwa.");
+                try {
+                  job.step = `Background Worker (${hw})...`; job.pct = 10; renderJobsUI();
+                  outBlob = await runJobInWorker(job, snap, jobImgMap, jobPngMap, baked, hw);
+                  break;
+                } catch (wErr) {
+                  if (job.cancel) throw wErr;
+                  try {
+                    job.step = `Main MP4 (${hw})...`; renderJobsUI();
+                    outBlob = await runJobMainThreadWebCodecs(job, snap, jobImgMap, jobPngMap, baked, hw);
+                    break;
+                  } catch (mErr) {
+                    if (job.cancel) throw mErr;
+                  }
+                }
+              }
+            }
+
+            if (!outBlob) {
+              const fb = await runJobFallbackRecorder(job, snap, jobImgMap, jobPngMap, baked);
+              outBlob = fb.blob; ext = fb.ext;
+            }
+
+            const url = URL.createObjectURL(outBlob), mb = (outBlob.size / 1048576).toFixed(2);
+            const fname = `creator_studio_${snap.platform.replace(":","x")}_${Date.now()}.${ext}`;
+            job.status = "done"; job.pct = 100; job.url = url; job.fname = fname;
+            job.meta = `${snap.w}×${snap.h} • ${mb} MB • ${fmtT(snap.totalDur)} (${ext.toUpperCase()})`;
+            job.payload = null; // Achia kumbukumbu za picha
+            renderJobsUI();
+            setStatus(`✓ ${job.title} iko tayari (${mb} MB)!`);
+
+            if (job.autoDownload) {
+              const a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+            }
+          } catch (err) {
+            job.status = "err"; job.errMsg = err?.message || "Imeshindwa"; job.payload = null;
+            renderJobsUI();
+          }
         }
-        ctx.restore();
+      } finally {
+        workerRunning = false;
+        try { await wakeLock?.release(); } catch {}
       }
-      if (S.deAi && !inCover) {
-        ctx.save();
-        for (let g = 0; g < 30; g++) { ctx.fillStyle = `rgba(255,255,255,${0.015 + hash(g + t * 20) * 0.025})`; ctx.fillRect(hash(g * 3 + Math.floor(t * 14)) * w, hash(g * 7 + Math.floor(t * 14)) * h, 1.5, 1.5); }
-        ctx.restore();
-      }
+    }
 
-      for (const ov of S.pngs) {
-        if ((ov.when === "cover" && !inCover) || (ov.when === "nocover" && inCover)) continue;
-        const pImg = pngCache.get(ov.id); if (!pImg || !pImg.complete) continue;
-        let dy = 0, sc = 1, rot = (ov.rot * Math.PI) / 180;
-        if (ov.anim === "Float") dy = Math.sin(t * 2.2) * h * 0.012;
-        else if (ov.anim === "Pulse") sc = 1 + 0.06 * Math.sin(t * 4);
-        else if (ov.anim === "Spin") rot += t * 0.5;
-        const tW = Math.min(w, h) * (ov.scale / 100) * sc, ratio = pImg.naturalHeight ? pImg.naturalWidth / pImg.naturalHeight : 1;
-        const dW = tW * Math.max(0.3, Math.min(3, ratio)), dH = tW;
-        ctx.save(); ctx.globalAlpha = clamp01(ov.opacity / 100);
-        if (ov.brightness !== 100) ctx.filter = `brightness(${ov.brightness}%)`;
-        ctx.translate(ov.x * w, ov.y * h + dy); ctx.rotate(rot); ctx.drawImage(pImg, -dW / 2, -dH / 2, dW, dH); ctx.filter = "none"; ctx.restore();
-        if (!isExport && ov.id === S.selectedPngId) { ctx.save(); ctx.translate(ov.x * w, ov.y * h + dy); ctx.rotate(rot); ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.strokeRect(-dW / 2 - 4, -dH / 2 - 4, dW + 8, dH + 8); ctx.restore(); }
-      }
+    function queueBackgroundExport() {
+      if (!S.images.length && !S.coverCustomUrl) { setStatus("Weka picha angalau 1–6 kwanza!"); return; }
+      const payload = buildSnapshotForJob();
+      const idx = exportJobs.length + 1;
+      const job = {
+        id: uid(),
+        title: `Video #${idx} (${payload.snap.platform}, ${payload.snap.quality})`,
+        status: "queued", pct: 0, step: "Inasubiri foleni...",
+        cancel: false, worker: null, url: null, fname: "", meta: "", errMsg: "",
+        autoDownload: S.autoDownload,
+        payload
+      };
+      exportJobs.push(job);
+      renderJobsUI();
+      setStatus(`🚀 ${job.title} imeanza kutengenezwa nyuma! Endelea kurekodi au kutengeneza video nyingine.`);
+      processExportQueue();
+    }
 
-      if (S.hookText.trim() && !inCover) {
-        const an = S.hookAnim, pn = (t % 2.0) / 2.0; let str = S.hookText.trim(), sc = 1, dy = 0, al = 1;
-        if (an === "Pop Elastic" || an === "Spring Drop") sc = pn < 0.25 ? easeOutBack(pn / 0.25) : 1;
-        else if (an === "Slide Juu") { dy = (1 - ease(Math.min(1, pn * 2.5))) * 35; al = Math.min(1, pn * 3); }
-        else if (an === "Fade Smooth") al = 0.4 + 0.6 * Math.abs(Math.sin(pn * Math.PI));
-        else if (an === "Zoom Punch" || an === "Beat Pop") sc = 1 + 0.08 * Math.sin(pn * Math.PI * 2);
-        else if (an === "Typewriter") str = str.slice(0, Math.max(1, Math.floor(pn * (str.length + 2))));
-        else if (an === "Neno kwa Neno") { const wd = str.split(" "); str = wd.slice(0, Math.max(1, Math.floor(pn * (wd.length + 1)))).join(" "); }
-        ctx.save(); ctx.globalAlpha = clamp01(al); ctx.translate(S.hookX * w, S.hookY * h + dy); ctx.scale(sc, sc);
-        ctx.textAlign = "center"; ctx.textBaseline = "middle"; const fs = Math.round(w * 0.062); ctx.font = `900 ${fs}px Impact,'Arial Black',sans-serif`;
-        if (an === "Glow Pulse") { ctx.shadowColor = S.hookColor; ctx.shadowBlur = 18; }
-        ctx.lineWidth = Math.max(3, fs * 0.12); ctx.strokeStyle = "#000"; ctx.strokeText(str, 0, 0);
-        ctx.fillStyle = an === "Gold Shine" ? "#fbbf24" : S.hookColor; ctx.fillText(str, 0, 0); ctx.restore();
-      }
-
-      if (S.subsOn && S.subsText.trim() && !inCover) {
-        const words = S.subsText.trim().split(/\s+/), wi = Math.min(words.length - 1, Math.floor(((t - covD) / Math.max(0.5, totalDur - covD)) * words.length));
-        const wd = (words[wi] || "").toUpperCase();
-        ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; const fs = Math.round(w * 0.05); ctx.font = `900 ${fs}px 'Arial Black',sans-serif`;
-        const bw = ctx.measureText(wd).width + 24; ctx.fillStyle = "#fbbf24"; ctx.fillRect(w/2 - bw/2, h*0.80 - fs*0.7, bw, fs*1.4); ctx.fillStyle = "#000"; ctx.fillText(wd, w/2, h*0.80); ctx.restore();
-      }
-
-      if (S.brandText.trim()) {
-        ctx.save(); ctx.globalAlpha = 0.78; ctx.textAlign = "center"; ctx.font = `700 ${Math.round(w * 0.032)}px sans-serif`;
-        ctx.lineWidth = 3; ctx.strokeStyle = "#000"; ctx.strokeText(S.brandText.trim(), w/2, h*0.94); ctx.fillStyle = "#fff"; ctx.fillText(S.brandText.trim(), w/2, h*0.94); ctx.restore();
-      }
-
-      ctx.fillStyle = "#fbbf24"; ctx.fillRect(0, h - 6, w * clamp01(t / totalDur), 6); ctx.restore();
-      if (!isExport) {
-        $("hudTime").textContent = `${fmtT(t)} / ${fmtT(totalDur)}`;
-        if (S.musicBuf) {
-          const env = buildProDuckEnvelope(S.voiceBuf, totalDur), pct = Math.round(S.musicVol * (env[Math.min(env.length - 1, Math.floor(t / 0.05))] ?? 1) * 100);
-          $("hudDuck").classList.remove("hidden"); $("hudDuck").textContent = pct <= Math.round(S.duckFloor * 100) + 3 ? `🔉 Muziki Chini (${pct}%)` : `🎵 Muziki Juu (${pct}%)`;
-        } else $("hudDuck").classList.add("hidden");
-      }
+    // ==================== 7. PLAYBACK & PREVIEW STAGE ====================
+    function stopPlayback() { for (const s of liveSources) try { s.stop(); } catch {} liveSources = []; S.playing = false; cancelAnimationFrame(S.rafId); $("btnPlay").textContent = "▶ Cheza"; }
+    function playFrom(offset, endAt) {
+      const ctx = getCtx(); ctx.resume(); stopPlayback();
+      const dur = endAt ?? getTotalDur(); liveSources = connectMixGraph(ctx, ctx.destination, offset, dur, false);
+      S.playStartWall = performance.now(); S.playOffset = offset; S.playing = true; $("btnPlay").textContent = "❚❚ Sitisha";
+      const loop = () => {
+        if (!S.playing) return;
+        const cur = S.playOffset + (performance.now() - S.playStartWall) / 1000;
+        if (cur >= dur) { stopPlayback(); S.currentTime = endAt !== undefined ? offset : dur; drawStage(S.currentTime); drawWave(); return; }
+        S.currentTime = cur; drawStage(cur); drawWave(); S.rafId = requestAnimationFrame(loop);
+      };
+      S.rafId = requestAnimationFrame(loop);
     }
 
     function drawStage(t = S.currentTime) {
       const c = $("stageCanvas"), d = getDims();
       if (c.width !== d.w || c.height !== d.h) { c.width = d.w; c.height = d.h; }
-      renderFrame(c.getContext("2d"), t, d.w, d.h, false);
+      const totalDur = getTotalDur();
+      const previewState = {
+        ...S,
+        totalDur, covD: getCoverDur(), vOff: getVoiceOffset(),
+        hasCustomCover: Boolean(S.coverCustomUrl && imgCache.has("__cover__"))
+      };
+      const hud = renderFramePure(c.getContext("2d"), t, d.w, d.h, false, previewState, imgCache, pngCache);
+      if (hud) $("hudMotion").textContent = hud;
+      $("hudTime").textContent = `${fmtT(t)} / ${fmtT(totalDur)}`;
+      if (S.musicBuf) {
+        const env = buildProDuckEnvelope(S.voiceBuf, totalDur, previewState.vOff, S.duckOn, S.musicVol, S.duckFloor);
+        const pct = Math.round(S.musicVol * (env[Math.min(env.length - 1, Math.floor(t / 0.05))] ?? 1) * 100);
+        $("hudDuck").classList.remove("hidden"); $("hudDuck").textContent = pct <= Math.round(S.duckFloor * 100) + 3 ? `🔉 Muziki Chini (${pct}%)` : `🎵 Muziki Juu (${pct}%)`;
+      } else $("hudDuck").classList.add("hidden");
     }
 
     function drawWave() {
@@ -942,7 +1617,7 @@
         for (let i = 0; i < W; i++) { const bh = Math.max(2, S.waveCache.pk[i] * H * 0.86); ctx.fillRect(xOff + (i/W)*vW, (H - bh)/2, Math.max(1, vW/W), bh); }
       } else {
         ctx.fillStyle = "#64748b"; ctx.textAlign = "center"; ctx.font = "13px sans-serif";
-        ctx.fillText("Rekodi au pakia sauti — wimbi litajaa 100% hapa", W / 2, H / 2 + 4);
+        ctx.fillText("Rekodi au pakia sauti — itasafishwa ki-studio 100%", W / 2, H / 2 + 4);
       }
       if (S.selRange) {
         const x1 = (S.selRange.start / dur) * W, x2 = (S.selRange.end / dur) * W;
@@ -952,159 +1627,7 @@
       ctx.fillStyle = "#fbbf24"; ctx.fillRect((S.currentTime / dur) * W - 1.5, 0, 3, H);
     }
 
-    // ==================== 6. 100% OFFLINE ANTI-FREEZE EXPORT ENGINE ====================
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
-
-    async function runWebCodecsMP4(expC, expCtx, baked, dur, w, h, fps, br, hwMode, setP, logE) {
-      let codec = null;
-      for (const c of ["avc1.42002a", "avc1.42001f", "avc1.4d002a", "avc1.42E01E"]) {
-        try {
-          const sup = await VideoEncoder.isConfigSupported({ codec:c, width:w, height:h, bitrate:br, framerate:fps, hardwareAcceleration:hwMode, avc:{ format:"avc" } });
-          if (sup.supported) { codec = c; break; }
-        } catch {}
-      }
-      if (!codec) throw new Error("H.264 haipo kwa mode hii");
-
-      let aacOk = false;
-      if (baked && typeof AudioEncoder !== "undefined") {
-        try { aacOk = (await AudioEncoder.isConfigSupported({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 })).supported; } catch {}
-      }
-
-      const muxer = MP4(w, h, fps);
-      let encErr = null;
-      const vEnc = new VideoEncoder({ output:(ch,mt) => muxer.addVideo(ch,mt), error:e => { encErr = e || new Error("VideoEncoder error"); } });
-      vEnc.configure({ codec, width:w, height:h, bitrate:br, framerate:fps, hardwareAcceleration:hwMode, avc:{ format:"avc" } });
-
-      let aEnc = null;
-      if (aacOk && baked) {
-        aEnc = new AudioEncoder({ output:(ch,mt) => muxer.addAudio(ch,mt), error:e => { encErr = e || new Error("AudioEncoder error"); } });
-        aEnc.configure({ codec:"mp4a.40.2", sampleRate:48000, numberOfChannels:1, bitrate:128000 });
-      }
-
-      const totFrames = Math.max(1, Math.round(dur * fps));
-      for (let i = 0; i < totFrames; i++) {
-        if (S.cancelExp) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Imeghairiwa."); }
-        if (encErr) { try { vEnc.close(); aEnc?.close(); } catch {} throw encErr; }
-
-        let waited = 0;
-        while (vEnc.encodeQueueSize > 2 && !encErr && !S.cancelExp) {
-          await sleep(10); waited += 10;
-          if (waited > 3000) { try { vEnc.close(); aEnc?.close(); } catch {} throw new Error("Encoder imekwama katikati"); }
-        }
-        if (encErr) { try { vEnc.close(); aEnc?.close(); } catch {} throw encErr; }
-
-        const t = Math.min(dur - 0.001, i / fps);
-        renderFrame(expCtx, t, w, h, true);
-        const vf = new VideoFrame(expC, { timestamp:Math.round((i / fps) * 1e6), duration:Math.round(1e6 / fps) });
-        vEnc.encode(vf, { keyFrame: i % (fps * 2) === 0 });
-        vf.close();
-
-        if (i % 4 === 0) {
-          setP(12 + Math.round(((i + 1) / totFrames) * 78), `3/4 Frame ${i + 1}/${totFrames}...`);
-          await sleep(0);
-        }
-      }
-
-      setP(92, "4/4 Inafunga sauti & MP4...");
-      if (aEnc && baked) {
-        const pcm = baked.getChannelData(0);
-        const targetSamples = Math.ceil(dur * 48000);
-        const totalPad = Math.ceil(targetSamples / 1024) * 1024;
-        for (let off = 0; off < totalPad; off += 1024) {
-          const frame = new Float32Array(1024);
-          const avail = Math.max(0, Math.min(1024, pcm.length - off));
-          if (avail > 0) frame.set(pcm.subarray(off, off + avail), 0);
-          const ad = new AudioData({ format:"f32-planar", sampleRate:48000, numberOfFrames:1024, numberOfChannels:1, timestamp:Math.round((off / 48000) * 1e6), data:frame });
-          aEnc.encode(ad); ad.close();
-        }
-        await withTimeout(aEnc.flush(), 6000, "Audio flush timeout");
-        aEnc.close();
-      }
-
-      await withTimeout(vEnc.flush(), 8000, "Video flush timeout");
-      vEnc.close();
-      return muxer.finalize(dur);
-    }
-
-    async function exportVideo() {
-      if (S.exporting) return;
-      if (!S.images.length && !S.coverCustomUrl) { setStatus("Weka picha angalau 1–6 kwanza!"); return; }
-      stopPlayback(); S.exporting = true; S.cancelExp = false;
-      $("expBox").classList.remove("hidden"); $("resultCard").classList.add("hidden"); $("expLog").innerHTML = "";
-      const logE = m => { const d = document.createElement("div"); d.textContent = m; $("expLog").appendChild(d); $("expLog").scrollTop = 9999; };
-      const setP = (p, txt) => { $("expBar").style.width = `${p}%`; $("expStep").textContent = `${txt} (${p}%)`; };
-
-      let wakeLock = null; try { wakeLock = await navigator.wakeLock?.request?.("screen"); } catch {}
-      try {
-        const dur = getTotalDur(), d = getDims(), w = d.w - (d.w % 2), h = d.h - (d.h % 2), fps = S.fps, br = S.quality === "1080p" ? 3200000 : 1800000;
-        setP(3, "1/4 Inapika picha..."); logE("1. Pre-bake cache ya picha (bila internet)..."); prepareExportCache(w, h);
-        setP(8, "2/4 Inachakata sauti (48kHz)..."); logE("2. Baking sauti + sidechain ducking..."); const baked = await bakeAudio48k(dur);
-        if (S.cancelExp) throw new Error("Imeghairiwa.");
-
-        const expC = document.createElement("canvas"); expC.width = w; expC.height = h;
-        const expCtx = expC.getContext("2d", { alpha:false, desynchronized:true });
-
-        let outBlob = null, ext = "mp4";
-        if (S.speed === "turbo" && typeof VideoEncoder !== "undefined") {
-          for (const hw of ["no-preference", "prefer-software"]) {
-            try {
-              logE(`3. Offline MP4 Encoder (${hw})...`);
-              outBlob = await runWebCodecsMP4(expC, expCtx, baked, dur, w, h, fps, br, hw, setP, logE);
-              logE("✓ MP4 imetengenezwa 100% Offline!");
-              break;
-            } catch (err) {
-              if (S.cancelExp) throw err;
-              logE(`⚠ ${hw} imeshindwa (${err.message}), inajaribu njia nyingine...`);
-            }
-          }
-        }
-
-        if (!outBlob) {
-          logE("3. Synced MediaRecorder Fallback...");
-          const stream = expC.captureStream(fps); let pCtx = null, aSrc = null;
-          if (baked) { pCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate:48000 }); await pCtx.resume(); const dest = pCtx.createMediaStreamDestination(); aSrc = pCtx.createBufferSource(); aSrc.buffer = baked; aSrc.connect(dest); dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); }
-          let mime = "video/webm"; for (const c of ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"]) if (MediaRecorder.isTypeSupported(c)) { mime = c; break; }
-          const rec = new MediaRecorder(stream, { mimeType:mime, videoBitsPerSecond:br, audioBitsPerSecond:128000 });
-          const chunks = []; rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-          const done = new Promise(res => { rec.onstop = () => res(new Blob(chunks, { type:mime })); });
-          renderFrame(expCtx, 0, w, h, true); rec.start(250); if (aSrc) aSrc.start(0);
-          const w0 = performance.now();
-          while (true) {
-            if (S.cancelExp) { try { rec.stop(); aSrc?.stop(); await pCtx?.close(); } catch {} throw new Error("Imeghairiwa."); }
-            const el = (performance.now() - w0) / 1000; if (el >= dur) break;
-            renderFrame(expCtx, el, w, h, true); setP(12 + Math.round((el/dur)*80), `3/4 Inarekodi (${el.toFixed(1)}s/${dur.toFixed(1)}s)...`);
-            await sleep(1000 / fps);
-          }
-          try { if (rec.state !== "inactive") rec.stop(); aSrc?.stop(); await pCtx?.close(); } catch {}
-          outBlob = await done; ext = mime.includes("webm") ? "webm" : "mp4";
-        }
-
-        const url = URL.createObjectURL(outBlob), mb = (outBlob.size / 1048576).toFixed(2);
-        const fname = `creator_offline_${S.platform.replace(":","x")}_${Date.now()}.${ext}`;
-        $("resVideo").src = url; $("resDownload").href = url; $("resDownload").download = fname; $("resOpen").href = url;
-        $("resMeta").textContent = `${w}×${h} • ${mb} MB • ${fmtT(dur)} (${ext.toUpperCase()})`;
-        $("resultCard").classList.remove("hidden"); $("expBox").classList.add("hidden");
-        setStatus(`✓ Video Tayari (${mb} MB • ${fmtT(dur)}) — Mwisho wa Voice = Mwisho wa Video!`);
-      } catch (e) { setStatus(e.message || "Export imeshindwa."); $("expBox").classList.add("hidden"); }
-      finally { expImgCache.clear(); S.exporting = false; try { await wakeLock?.release(); } catch {} }
-    }
-
-    // ==================== 7. PLAYBACK & UI ====================
-    function stopPlayback() { for (const s of liveSources) try { s.stop(); } catch {} liveSources = []; S.playing = false; cancelAnimationFrame(S.rafId); $("btnPlay").textContent = "▶ Cheza"; }
-    function playFrom(offset, endAt) {
-      const ctx = getCtx(); ctx.resume(); stopPlayback();
-      const dur = endAt ?? getTotalDur(); liveSources = connectMixGraph(ctx, ctx.destination, offset, dur, false);
-      S.playStartWall = performance.now(); S.playOffset = offset; S.playing = true; $("btnPlay").textContent = "❚❚ Sitisha";
-      const loop = () => {
-        if (!S.playing) return;
-        const cur = S.playOffset + (performance.now() - S.playStartWall) / 1000;
-        if (cur >= dur) { stopPlayback(); S.currentTime = endAt !== undefined ? offset : dur; drawStage(S.currentTime); drawWave(); return; }
-        S.currentTime = cur; drawStage(cur); drawWave(); S.rafId = requestAnimationFrame(loop);
-      };
-      S.rafId = requestAnimationFrame(loop);
-    }
-
+    // ==================== 8. UI BINDINGS ====================
     function renderThumbs() {
       const g = $("thumbsGrid"); g.innerHTML = "";
       S.images.forEach((im, i) => {
@@ -1151,7 +1674,8 @@
 
     function init() {
       const wc = typeof VideoEncoder !== "undefined" && typeof AudioEncoder !== "undefined";
-      $("engineBadge").textContent = wc ? "● 100% Offline MP4 Turbo" : "● 100% Offline Synced";
+      const wk = typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined";
+      $("engineBadge").textContent = (wc && wk) ? "● Background Worker MP4" : wc ? "● Offline MP4 Ready" : "● Offline Synced";
       CAM_MOTIONS.forEach((m, i) => { const o = document.createElement("option"); o.value = m; o.textContent = `${i+1}. ${m}`; $("selPicMotion").appendChild(o); });
       TRANSITIONS.forEach((t, i) => { const o = document.createElement("option"); o.value = t; o.textContent = `${i+1}. ${t}`; $("selPicTrans").appendChild(o); });
       TEXT_ANIMS.forEach((t, i) => { const o = document.createElement("option"); o.value = t; o.textContent = `${i+1}. ${t}`; $("selTxtAnim").appendChild(o); });
@@ -1209,28 +1733,46 @@
       $("btnRecord").onclick = async () => {
         if (S.recording) { S.recording = false; cancelAnimationFrame(S.micRaf); $("micBar").style.width = "0%"; $("btnRecord").textContent = "🎙 Rekodi Sauti"; $("btnRecord").classList.remove("rec-pulse"); S.mediaRec?.stop(); return; }
         try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
+          let stream;
+          const proConstraints = S.rawMicMode
+            ? { audio:{ echoCancellation:true, noiseSuppression:false, autoGainControl:false, channelCount:1, sampleRate:48000 } }
+            : { audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } };
+          try { stream = await navigator.mediaDevices.getUserMedia(proConstraints); }
+          catch { stream = await navigator.mediaDevices.getUserMedia({ audio:true }); }
+
           S.recChunks = []; const ctx = getCtx(); await ctx.resume();
           const an = ctx.createAnalyser(); an.fftSize = 256; ctx.createMediaStreamSource(stream).connect(an);
           const dArr = new Uint8Array(an.frequencyBinCount);
           const meter = () => { if (!S.recording) return; an.getByteFrequencyData(dArr); $("micBar").style.width = `${Math.min(100, Math.round(dArr.reduce((a,b)=>a+b,0)/dArr.length/128*100))}%`; S.micRaf = requestAnimationFrame(meter); };
           const mr = new MediaRecorder(stream);
           mr.ondataavailable = e => { if (e.data.size) S.recChunks.push(e.data); };
-          mr.onstop = async () => { stream.getTracks().forEach(t => t.stop()); S.rawVoiceBuf = await ctx.decodeAudioData(await new Blob(S.recChunks, { type:mr.mimeType || "audio/webm" }).arrayBuffer()); S.voiceUndo = []; $("btnUndoVoice").disabled = false; $("micTxt").textContent = "Mic: Tayari"; await refreshVoiceProcessing(); };
-          S.mediaRec = mr; S.recording = true; mr.start(); $("btnRecord").textContent = "■ Stop Rekodi"; $("btnRecord").classList.add("rec-pulse"); $("micTxt").textContent = "Inarekodi..."; meter();
+          mr.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            $("micTxt").textContent = "Inasafisha Studio...";
+            S.rawVoiceBuf = await ctx.decodeAudioData(await new Blob(S.recChunks, { type:mr.mimeType || "audio/webm" }).arrayBuffer());
+            S.voiceUndo = []; $("btnUndoVoice").disabled = false;
+            await refreshVoiceProcessing();
+            $("micTxt").textContent = "Mic: Studio Tayari";
+          };
+          S.mediaRec = mr; S.recording = true; mr.start(); $("btnRecord").textContent = "■ Stop Rekodi"; $("btnRecord").classList.add("rec-pulse"); $("micTxt").textContent = "Inarekodi (Pro)..."; meter();
         } catch { setStatus("Ruhusu maikrofoni kwanza."); }
       };
 
       $("btnUpAudio").onclick = () => $("inAudio").click();
-      $("inAudio").onchange = async e => { const f = e.target.files?.[0]; if (!f) return; e.target.value = ""; try { const ctx = getCtx(); await ctx.resume(); S.rawVoiceBuf = await ctx.decodeAudioData(await f.arrayBuffer()); S.voiceUndo = []; $("btnUndoVoice").disabled = false; await refreshVoiceProcessing(); } catch { setStatus("Faili la sauti halijasomeka."); } };
+      $("inAudio").onchange = async e => { const f = e.target.files?.[0]; if (!f) return; e.target.value = ""; try { const ctx = getCtx(); await ctx.resume(); $("micTxt").textContent = "Inasafisha Studio..."; S.rawVoiceBuf = await ctx.decodeAudioData(await f.arrayBuffer()); S.voiceUndo = []; $("btnUndoVoice").disabled = false; await refreshVoiceProcessing(); $("micTxt").textContent = "Mic: Tayari"; } catch { setStatus("Faili la sauti halijasomeka."); } };
       $("btnUndoVoice").onclick = () => {
         if (S.voiceUndo.length && S.voiceBuf) { const prev = S.voiceUndo.pop(); const nb = getCtx().createBuffer(1, prev.length, S.voiceBuf.sampleRate); nb.copyToChannel(prev, 0); S.voiceBuf = nb; S.waveCache = null; updateMeta(); drawWave(); drawStage(0); }
-        else if (S.rawVoiceBuf) { S.voiceBuf = S.rawVoiceBuf; S.waveCache = null; updateMeta(); drawWave(); drawStage(0); }
+        else if (S.rawVoiceBuf) { S.voiceBuf = S.rawVoiceBuf; S.waveCache = null; updateMeta(); drawWave(); drawStage(0); $("cleanReport").textContent = "Sauti Ghafi (Kabla ya Studio DSP)."; }
       };
+      $("chkRawMic").onchange = e => S.rawMicMode = e.target.checked;
       $("chkAutoClean").onchange = e => { S.autoClean = e.target.checked; refreshVoiceProcessing(); };
+      $("selVoicePreset").onchange = e => { S.voicePreset = e.target.value; refreshVoiceProcessing(); };
+      $("chkDenoise").onchange = e => { S.studioDenoise = e.target.checked; refreshVoiceProcessing(); };
       $("chkKeepSpaceWithMusic").onchange = e => { S.keepSpaceWithMusic = e.target.checked; refreshVoiceProcessing(); };
       $("rngGate").oninput = e => { S.gateLvl = Number(e.target.value); $("lblGate").textContent = ["Chini Sana","Chini","Kati","Kali","Kali Sana"][S.gateLvl-1]; };
+      $("rngGate").onchange = () => refreshVoiceProcessing();
       $("rngFull").oninput = e => { S.fullness = Number(e.target.value); $("lblFull").textContent = S.fullness + "%"; };
+      $("rngFull").onchange = () => refreshVoiceProcessing();
 
       $("btnUpMusic").onclick = () => $("inMusic").click();
       $("inMusic").onchange = async e => { const f = e.target.files?.[0]; if (!f) return; e.target.value = ""; try { const ctx = getCtx(); await ctx.resume(); S.musicBuf = await ctx.decodeAudioData(await f.arrayBuffer()); $("musicBox").classList.remove("hidden"); $("btnRemMusic").classList.remove("hidden"); await refreshVoiceProcessing(); } catch {} };
@@ -1269,7 +1811,12 @@
       $("colCov").oninput = e => { S.coverColor = e.target.value; drawStage(0); };
       $("btnUpCoverImg").onclick = () => $("inCoverImg").click();
       $("inCoverImg").onchange = e => { const f = e.target.files?.[0]; if (!f) return; e.target.value = ""; const url = URL.createObjectURL(f), img = new Image(); img.onload = () => { imgCache.set("__cover__", img); S.coverCustomUrl = url; drawStage(0); }; img.src = url; };
-      $("btnGrabCover").onclick = () => { const c = document.createElement("canvas"), d = getDims(); c.width = d.w; c.height = d.h; const wOn = S.coverOn; S.coverOn = true; renderFrame(c.getContext("2d"), 0.5, d.w, d.h, false); S.coverOn = wOn; const a = document.createElement("a"); a.href = c.toDataURL("image/jpeg", 0.94); a.download = `cover_${Date.now()}.jpg`; a.click(); };
+      $("btnGrabCover").onclick = () => {
+        const c = document.createElement("canvas"), d = getDims(); c.width = d.w; c.height = d.h;
+        const st = { ...S, coverOn:true, covD:S.coverDur||1.5, totalDur:getTotalDur(), vOff:getVoiceOffset(), hasCustomCover:Boolean(S.coverCustomUrl && imgCache.has("__cover__")), selectedPngId:null };
+        renderFramePure(c.getContext("2d"), 0.5, d.w, d.h, false, st, imgCache, pngCache);
+        const a = document.createElement("a"); a.href = c.toDataURL("image/jpeg", 0.94); a.download = `cover_${Date.now()}.jpg`; a.click();
+      };
 
       $("btnAddPng").onclick = () => $("inPng").click();
       $("inPng").onchange = e => { Array.from(e.target.files || []).filter(f => f.type.startsWith("image/")).forEach(f => { const id = uid(), url = URL.createObjectURL(f), img = new Image(); img.onload = () => { pngCache.set(id, img); S.pngs.push({ id, url, name:f.name, x:0.8, y:0.2, opacity:85, brightness:100, scale:25, rot:0, anim:"None", when:"all" }); S.selectedPngId = id; renderPngGrid(); drawStage(); }; img.src = url; }); e.target.value = ""; };
@@ -1290,14 +1837,25 @@
       $("selQual").onchange = e => { S.quality = e.target.value; updateMeta(); };
       $("selFps").onchange = e => S.fps = Number(e.target.value);
       $("selSpeed").onchange = e => S.speed = e.target.value;
+      $("chkAutoDl").onchange = e => S.autoDownload = e.target.checked;
       $("btnPlay").onclick = () => S.playing ? stopPlayback() : playFrom(S.currentTime >= getTotalDur() - 0.1 ? 0 : S.currentTime);
       $("btnStop").onclick = () => { stopPlayback(); S.currentTime = 0; drawStage(0); drawWave(); };
 
-      $("btnExport").onclick = exportVideo;
-      $("btnCancelExp").onclick = () => S.cancelExp = true;
+      $("btnExport").onclick = queueBackgroundExport;
+      $("btnClearDoneJobs").onclick = () => {
+        for (let i = exportJobs.length - 1; i >= 0; i--) {
+          if (exportJobs[i].status === "done" || exportJobs[i].status === "err") {
+            if (exportJobs[i].url) try { URL.revokeObjectURL(exportJobs[i].url); } catch {}
+            exportJobs.splice(i, 1);
+          }
+        }
+        renderJobsUI();
+      };
       $("btnReset").onclick = () => {
         stopPlayback(); S.images = []; S.pngs = []; S.rawVoiceBuf = null; S.voiceBuf = null; S.voiceUndo = []; S.musicBuf = null; S.coverCustomUrl = null; S.selRange = null; S.currentTime = 0;
-        $("resultCard").classList.add("hidden"); renderThumbs(); renderPngGrid(); drawStage(0); drawWave(); updateMeta();
+        $("musicBox").classList.add("hidden"); $("btnRemMusic").classList.add("hidden");
+        renderThumbs(); renderPngGrid(); drawStage(0); drawWave(); updateMeta();
+        setStatus("Studio mpya iko tayari! Kazi za zamani bado zinaendelea nyuma kama zipo.");
       };
 
       drawStage(0); drawWave(); updateMeta();
